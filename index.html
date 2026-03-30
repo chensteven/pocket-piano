@@ -1,0 +1,3360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piano Chord Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0e0c;--surface:#1a1815;--surface2:#242220;--border:#2e2b27;
+  --ivory:#f5f0e8;--amber:#d4a843;--amber-light:#f0c060;--ebony:#1c1a18;
+  --text:#e8e0d0;--text-dim:#888070;
+  --lh:#6ab4d4;--lh2:#88d4f4;--rh:#d4a843;--rh2:#f0c060;
+  --play:#4aaa80;--play2:#6ad4a8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:-1;opacity:.5;}
+header{padding:2.5rem 2rem 1.5rem;text-align:center;border-bottom:1px solid var(--border);background:var(--bg);}
+header h1{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,5vw,3rem);color:var(--amber);letter-spacing:-.02em;line-height:1;}
+header h1 em{color:var(--amber);font-style:italic;}
+header p{margin-top:.5rem;color:var(--text-dim);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;}
+.tabs{display:flex;border-bottom:1px solid var(--border);background:var(--surface);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;white-space:nowrap;}
+.tab-btn{flex:0 0 auto;padding:.75rem .9rem;background:transparent;border:none;border-bottom:2px solid transparent;color:var(--text-dim);font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;border-radius:0;white-space:nowrap;}
+.tab-btn:hover{color:var(--ivory);}
+.tab-btn.active{color:var(--ebony);background:var(--amber);border-bottom-color:var(--amber);font-weight:500;}
+button{background:transparent;border:1px solid var(--border);color:var(--text-dim);padding:.35rem .75rem;font-family:'DM Mono',monospace;font-size:.72rem;cursor:pointer;border-radius:3px;transition:all .15s;letter-spacing:.05em;}
+button:hover{border-color:var(--amber);color:var(--amber);}
+button.active{background:var(--amber);border-color:var(--amber);color:var(--ebony);font-weight:500;}
+.play-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .7rem;border:1px solid rgba(74,170,128,.4);color:var(--play);background:rgba(74,170,128,.08);font-size:.65rem;border-radius:3px;cursor:pointer;font-family:'DM Mono',monospace;letter-spacing:.06em;transition:all .15s;white-space:nowrap;}
+.play-btn:hover{background:rgba(74,170,128,.18);border-color:var(--play);color:var(--play2);}
+.play-btn.playing{background:rgba(74,170,128,.22);border-color:var(--play2);color:var(--play2);}
+.play-btn svg{width:10px;height:10px;flex-shrink:0;}
+.seq-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .9rem;border:1px solid rgba(74,170,128,.4);color:var(--play);background:rgba(74,170,128,.08);font-size:.68rem;border-radius:3px;cursor:pointer;font-family:'DM Mono',monospace;letter-spacing:.06em;transition:all .15s;}
+.seq-btn:hover{background:rgba(74,170,128,.18);border-color:var(--play);color:var(--play2);}
+.seq-btn.playing{background:rgba(74,170,128,.22);border-color:var(--play2);color:var(--play2);}
+.seq-btn svg{width:12px;height:12px;}
+.playing-now{border-color:var(--play2)!important;background:rgba(74,170,128,.13)!important;}
+.playing-now .flow-name,.playing-now .song-chord-name{color:var(--play2)!important;}
+/* Chord library */
+.controls{display:flex;flex-wrap:wrap;gap:.5rem;padding:1.25rem 2rem;justify-content:center;border-bottom:1px solid var(--border);background:var(--surface);}
+.filter-group{display:flex;gap:.25rem;flex-wrap:wrap;justify-content:center;align-items:center;}
+.filter-group label{font-size:.62rem;text-transform:uppercase;letter-spacing:.15em;color:var(--text-dim);margin-right:.4rem;}
+.search-wrap{padding:1rem 2rem;display:flex;justify-content:center;background:var(--surface);border-bottom:1px solid var(--border);}
+input[type=text]{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:.5rem 1rem;font-family:'DM Mono',monospace;font-size:.8rem;width:100%;max-width:400px;border-radius:3px;outline:none;letter-spacing:.05em;transition:border-color .2s;}
+input[type=text]:focus{border-color:var(--amber);}
+input[type=text]::placeholder{color:var(--text-dim);}
+.count-bar{padding:.6rem 2rem;font-size:.62rem;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--border);}
+.count-bar strong{color:var(--amber);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1px;background:var(--border);}
+.chord-card{background:var(--surface);padding:1.4rem;display:flex;flex-direction:column;gap:.9rem;transition:background .2s;animation:fadeIn .3s ease both;}
+.chord-card:hover{background:var(--surface2);}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.chord-header{display:flex;align-items:center;gap:.75rem;justify-content:space-between;flex-wrap:wrap;}
+.chord-header-left{display:flex;align-items:baseline;gap:.75rem;}
+.chord-name{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--ivory);line-height:1;}
+.chord-type{font-size:.62rem;text-transform:uppercase;letter-spacing:.15em;color:var(--amber);background:rgba(212,168,67,.1);padding:.15rem .5rem;border-radius:2px;border:1px solid rgba(212,168,67,.2);}
+.interval-row{display:flex;gap:.3rem;flex-wrap:wrap;}
+.interval-pill{font-size:.6rem;padding:.12rem .4rem;border-radius:2px;border:1px solid var(--border);color:var(--text-dim);}
+.empty-state{grid-column:1/-1;padding:5rem;text-align:center;color:var(--text-dim);font-size:.8rem;}
+.hands-wrap{display:flex;flex-direction:column;gap:.6rem;}
+.hand-row{display:flex;flex-direction:column;gap:.25rem;}
+.hand-label{font-size:.58rem;text-transform:uppercase;letter-spacing:.15em;color:var(--text-dim);display:flex;align-items:center;gap:.4rem;}
+.hand-label .dot{width:7px;height:7px;border-radius:50%;}
+.dot-lh{background:var(--lh);}
+.dot-rh{background:var(--rh);}
+.legend{display:flex;gap:1rem;font-size:.6rem;color:var(--text-dim);align-items:center;flex-wrap:wrap;}
+.legend-item{display:flex;align-items:center;gap:.3rem;}
+.legend-swatch{width:10px;height:10px;border-radius:2px;}
+.swatch-rh{background:var(--rh2);}
+.swatch-lh{background:var(--lh2);}
+/* Piano */
+.piano{position:relative;height:76px;display:flex;user-select:none;}
+.key{position:relative;border:1px solid #333;border-top:none;border-radius:0 0 4px 4px;transition:background .15s;}
+.key.white{background:var(--ivory);width:26px;height:76px;z-index:1;border-color:#555;flex-shrink:0;}
+.key.black{background:#111;width:17px;height:50px;z-index:2;margin-left:-8px;margin-right:-8px;border-color:#222;border-radius:0 0 3px 3px;}
+.key.white.rh{background:var(--rh2);}
+.key.black.rh{background:var(--rh);}
+.key.white.lh{background:var(--lh2);}
+.key.black.lh{background:var(--lh);}
+.key-label{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-size:6.5px;font-weight:600;color:#888;pointer-events:none;white-space:nowrap;}
+.key.black .key-label{color:#555;bottom:3px;font-size:5.5px;}
+.key.white.rh .key-label,.key.white.lh .key-label{color:#333;}
+.key.black.rh .key-label,.key.black.lh .key-label{color:#1a1000;}
+.mini-piano{position:relative;height:52px;display:flex;user-select:none;}
+.mini-piano .key.white{width:20px;height:52px;}
+.mini-piano .key.black{width:13px;height:34px;margin-left:-6px;margin-right:-6px;}
+.mini-piano .key-label{font-size:5.5px;bottom:2px;}
+/* Progressions */
+.prog-header{background:var(--surface);border-bottom:1px solid var(--border);padding:1.25rem 2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;}
+.prog-key-group{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;}
+.prog-key-group label{font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-dim);}
+.prog-cat-group{display:flex;gap:.25rem;flex-wrap:wrap;}
+select{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:.35rem .6rem;font-family:'DM Mono',monospace;font-size:.72rem;border-radius:3px;outline:none;cursor:pointer;}
+select:focus{border-color:var(--amber);}
+option{background:#111;}
+.prog-section{padding:2rem;display:flex;flex-direction:column;gap:2.5rem;}
+.prog-section-title{font-size:.6rem;text-transform:uppercase;letter-spacing:.2em;color:var(--text-dim);border-bottom:1px solid var(--border);padding-bottom:.5rem;margin-bottom:1.25rem;}
+.cat-group{display:flex;flex-direction:column;gap:1rem;}
+.prog-card{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:1.5rem;display:flex;flex-direction:column;gap:1.1rem;animation:fadeIn .3s ease both;transition:border-color .2s;}
+.prog-card:hover{border-color:#3e3b37;}
+.prog-card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.prog-title-block{display:flex;flex-direction:column;gap:.3rem;}
+.prog-name{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--ivory);line-height:1.1;}
+.prog-subtitle{font-size:.65rem;color:var(--text-dim);letter-spacing:.05em;}
+.prog-header-right{display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;}
+.prog-mood{font-size:.58rem;text-transform:uppercase;letter-spacing:.15em;padding:.2rem .55rem;border-radius:2px;border:1px solid;white-space:nowrap;}
+.prog-mood.happy{color:#d4a843;border-color:rgba(212,168,67,.4);background:rgba(212,168,67,.08);}
+.prog-mood.sad{color:#7ba0c4;border-color:rgba(123,160,196,.4);background:rgba(123,160,196,.08);}
+.prog-mood.dreamy{color:#a088c8;border-color:rgba(160,136,200,.4);background:rgba(160,136,200,.08);}
+.prog-mood.groovy{color:#6aaa88;border-color:rgba(106,170,136,.4);background:rgba(106,170,136,.08);}
+.prog-mood.epic{color:#c8a060;border-color:rgba(200,160,96,.4);background:rgba(200,160,96,.08);}
+.prog-mood.gospel{color:#d47080;border-color:rgba(212,112,128,.4);background:rgba(212,112,128,.08);}
+.prog-desc{font-size:.7rem;color:var(--text-dim);line-height:1.65;}
+.chord-flow{display:flex;flex-wrap:wrap;gap:.5rem;}
+.flow-chord{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:.7rem .8rem;display:flex;flex-direction:column;gap:.35rem;min-width:120px;flex:1;transition:border-color .15s,background .15s;}
+.flow-chord:hover{border-color:var(--amber);}
+.flow-chord-top{display:flex;align-items:baseline;gap:.4rem;}
+.flow-roman{font-size:.58rem;color:var(--text-dim);letter-spacing:.05em;}
+.flow-name{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--ivory);line-height:1;transition:color .15s;}
+.flow-hand-label{font-size:.53rem;letter-spacing:.08em;text-transform:uppercase;margin-top:.1rem;}
+.prog-examples{font-size:.65rem;color:var(--text-dim);border-top:1px solid var(--border);padding-top:.75rem;}
+.prog-examples strong{color:var(--text);}
+/* Songs */
+.songs-header{background:var(--surface);border-bottom:1px solid var(--border);padding:1.25rem 2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;}
+.songs-filter-group{display:flex;gap:.25rem;flex-wrap:wrap;}
+.songs-section{padding:2rem;display:flex;flex-direction:column;gap:2rem;}
+.song-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden;animation:fadeIn .3s ease both;transition:border-color .2s;}
+.song-card:hover{border-color:#3e3b37;}
+.song-card-header{padding:1.25rem 1.5rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--border);}
+.song-title-block{display:flex;flex-direction:column;gap:.3rem;}
+.song-title{font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--ivory);line-height:1;}
+.song-meta{font-size:.62rem;color:var(--text-dim);letter-spacing:.06em;}
+.song-meta strong{color:var(--text);}
+.song-badge{font-size:.58rem;text-transform:uppercase;letter-spacing:.15em;padding:.2rem .55rem;border-radius:2px;border:1px solid;white-space:nowrap;}
+.badge-bethel{color:#d4a843;border-color:rgba(212,168,67,.4);background:rgba(212,168,67,.08);}
+.badge-hillsong{color:#7ba0c4;border-color:rgba(123,160,196,.4);background:rgba(123,160,196,.08);}
+.badge-elevation{color:#a088c8;border-color:rgba(160,136,200,.4);background:rgba(160,136,200,.08);}
+.badge-other{color:#6aaa88;border-color:rgba(106,170,136,.4);background:rgba(106,170,136,.08);}
+.song-header-right{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem;}
+.song-key-tag{font-size:.6rem;color:var(--text-dim);}
+.song-key-tag strong{color:var(--amber);}
+.song-sections{padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:1.25rem;}
+.song-section-label{font-size:.58rem;text-transform:uppercase;letter-spacing:.18em;color:var(--text-dim);margin-bottom:.4rem;}
+.song-chord-row{display:flex;flex-wrap:wrap;gap:.4rem;}
+.song-chord-block{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:.55rem .75rem;display:flex;flex-direction:column;gap:.25rem;min-width:90px;flex:0 0 auto;cursor:pointer;transition:border-color .15s,background .15s;user-select:none;}
+.song-chord-block:hover{border-color:var(--amber);}
+.song-chord-roman{font-size:.58rem;color:var(--text-dim);letter-spacing:.05em;line-height:1;margin-bottom:.1rem;}
+.song-chord-name{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--ivory);line-height:1;}
+.song-chord-notes{font-size:.54rem;color:var(--text-dim);}
+.song-footer{padding:.75rem 1.5rem;border-top:1px solid var(--border);}
+.song-tip{font-size:.62rem;color:var(--text-dim);line-height:1.55;}
+.song-tip strong{color:var(--text);}
+
+/* ── Mobile audio unlock overlay ── */
+#audio-unlock-overlay{
+  position:fixed;inset:0;z-index:9999;
+  background:rgba(15,14,12,.92);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1.2rem;padding:2rem;text-align:center;
+  backdrop-filter:blur(4px);
+  transition:opacity .3s;
+}
+#audio-unlock-overlay h2{
+  font-family:'DM Serif Display',serif;
+  font-size:1.6rem;color:var(--ivory);line-height:1.2;
+}
+#audio-unlock-overlay p{font-size:.78rem;color:var(--text-dim);line-height:1.6;max-width:280px;}
+#audio-unlock-btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:.75rem 1.8rem;
+  background:var(--play);border:none;border-radius:4px;
+  color:var(--ebony);font-family:'DM Mono',monospace;
+  font-size:.85rem;font-weight:500;letter-spacing:.06em;
+  cursor:pointer;transition:background .15s;
+}
+#audio-unlock-btn:hover{background:var(--play2);}
+#audio-unlock-btn svg{width:16px;height:16px;}
+
+
+/* Lyrics */
+.song-lyric{font-size:.58rem;color:var(--text-dim);font-style:italic;line-height:1.3;margin-bottom:.15rem;min-height:.8rem;letter-spacing:.01em;}
+.show-lyrics-btn{font-size:.6rem;padding:.22rem .55rem;border:1px solid var(--border);color:var(--text-dim);background:transparent;border-radius:3px;cursor:pointer;font-family:'DM Mono',monospace;letter-spacing:.06em;transition:all .15s;}
+.show-lyrics-btn:hover,.show-lyrics-btn.active{border-color:var(--amber);color:var(--amber);}
+.song-chord-block.has-lyric{min-width:110px;}
+/* Metronome */
+.metro-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:.9rem 2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+.metro-beat{width:13px;height:13px;border-radius:50%;background:var(--border);transition:background .06s,box-shadow .06s;flex-shrink:0;}
+.metro-beat.active{background:var(--amber);box-shadow:0 0 7px var(--amber);}
+.metro-label{font-size:.6rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.12em;}
+.metro-bpm-val{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--ivory);min-width:2.5ch;text-align:center;}
+.metro-btn{padding:.28rem .6rem;font-size:.7rem;}
+input[type=range]{-webkit-appearance:none;appearance:none;height:4px;background:var(--border);border-radius:2px;outline:none;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--amber);cursor:pointer;}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--amber);border:none;cursor:pointer;}
+/* Arpeggio toggle */
+.arp-wrap{display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;font-size:.63rem;color:var(--text-dim);letter-spacing:.08em;user-select:none;}
+.arp-wrap input{display:none;}
+.arp-pip{width:28px;height:16px;border-radius:8px;background:var(--border);position:relative;transition:background .2s;flex-shrink:0;}
+.arp-pip::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#555;transition:transform .2s,background .2s;}
+.arp-wrap input:checked + .arp-pip{background:rgba(74,170,128,.4);}
+.arp-wrap input:checked + .arp-pip::after{transform:translateX(12px);background:var(--play);}
+/* Scales tab */
+.scales-header{background:var(--surface);border-bottom:1px solid var(--border);padding:1.25rem 2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;}
+.scales-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1px;background:var(--border);}
+.scale-card{background:var(--surface);padding:1.4rem;display:flex;flex-direction:column;gap:.85rem;animation:fadeIn .3s ease both;transition:background .2s;}
+.scale-card:hover{background:var(--surface2);}
+.scale-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;}
+.scale-title{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--ivory);line-height:1;}
+.scale-badge{font-size:.6rem;text-transform:uppercase;letter-spacing:.15em;color:var(--amber);background:rgba(212,168,67,.1);padding:.15rem .5rem;border-radius:2px;border:1px solid rgba(212,168,67,.2);}
+.scale-notes{font-size:.68rem;color:var(--text-dim);}
+.scale-notes span{color:var(--text);}
+.scale-pills{display:flex;gap:.3rem;flex-wrap:wrap;}
+.scale-pill{font-size:.6rem;padding:.12rem .4rem;border-radius:2px;border:1px solid var(--border);color:var(--text-dim);}
+/* Song tempo + loop */
+.song-controls{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;padding:.6rem 1.5rem;background:var(--surface2);border-top:1px solid var(--border);}
+.song-controls .ctrl-label{font-size:.58rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);}
+.tempo-val{font-size:.68rem;color:var(--amber);min-width:2.5ch;text-align:right;}
+.loop-wrap{display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.62rem;color:var(--text-dim);user-select:none;}
+.loop-wrap input{display:none;}
+.loop-pip{width:24px;height:14px;border-radius:7px;background:var(--border);position:relative;transition:background .2s;flex-shrink:0;}
+.loop-pip::after{content:'';position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#555;transition:transform .2s,background .2s;}
+.loop-wrap input:checked + .loop-pip{background:rgba(74,170,128,.4);}
+.loop-wrap input:checked + .loop-pip::after{transform:translateX(10px);background:var(--play);}
+
+/* ── Active tab contrast ── */
+.tab-btn.active{color:var(--ebony)!important;background:var(--amber)!important;border-bottom-color:var(--amber)!important;font-weight:500;}
+
+/* ── Song view toggle ── */
+.view-toggle{display:flex;gap:.25rem;}
+.view-btn{padding:.28rem .55rem;font-size:.62rem;border:1px solid var(--border);color:var(--text-dim);background:transparent;border-radius:3px;cursor:pointer;font-family:'DM Mono',monospace;letter-spacing:.05em;transition:all .15s;}
+.view-btn.active{background:var(--amber);border-color:var(--amber);color:var(--ebony);font-weight:500;}
+.chord-grid-view .song-chord-notes{display:none;}
+
+/* ── Song tempo control ── */
+.song-controls{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;padding:.6rem 1.5rem;background:var(--surface2);border-top:1px solid var(--border);}
+.song-controls .ctrl-label{font-size:.58rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);flex-shrink:0;}
+.tempo-val{font-size:.68rem;color:var(--amber);min-width:2.5ch;}
+
+/* ── Circle of Fifths ── */
+.circle-outer{display:flex;flex-direction:column;align-items:center;gap:1.25rem;padding:1.5rem;}
+#circle-svg{max-width:340px;width:100%;cursor:pointer;touch-action:manipulation;}
+.circle-info{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:1.1rem 1.25rem;width:100%;max-width:340px;display:flex;flex-direction:column;gap:.6rem;}
+.circle-key-name{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--amber);line-height:1;}
+.circle-chords{display:flex;flex-wrap:wrap;gap:.35rem;}
+.circle-chord-pill{padding:.22rem .55rem;border-radius:3px;border:1px solid var(--border);font-size:.68rem;color:var(--text-dim);cursor:pointer;transition:all .15s;font-family:'DM Mono',monospace;}
+.circle-chord-pill:hover{border-color:var(--amber);color:var(--amber);}
+.circle-chord-pill.tonic{background:rgba(212,168,67,.12);border-color:rgba(212,168,67,.45);color:var(--amber);}
+.circle-chord-pill.playing{background:rgba(74,170,128,.18);border-color:var(--play2);color:var(--play2);}
+.circle-sec-label{font-size:.58rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-dim);}
+.circle-legend{display:flex;gap:.75rem;flex-wrap:wrap;font-size:.6rem;color:var(--text-dim);}
+.circle-legend span{display:flex;align-items:center;gap:.3rem;}
+.circle-legend .ldot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+
+/* ── Theory accordion (Circle + Scales) ── */
+.theory-sections{width:100%;max-width:520px;display:flex;flex-direction:column;gap:.6rem;}
+.theory-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+.theory-card-header{padding:.75rem 1.1rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;gap:.6rem;}
+.theory-card-header:hover{background:var(--surface2);}
+.theory-card-header.open{border-bottom:1px solid var(--border);}
+.theory-card-title{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--amber);font-family:'DM Mono',monospace;line-height:1.3;}
+.theory-card-arrow{font-size:.7rem;color:var(--text-dim);transition:transform .2s;flex-shrink:0;}
+.theory-card-header.open .theory-card-arrow{transform:rotate(180deg);}
+.theory-card-body{padding:1rem 1.1rem;display:none;flex-direction:column;gap:.65rem;background:var(--surface);}
+.theory-card-body.open{display:flex;}
+.theory-p{font-size:.71rem;color:var(--text-dim);line-height:1.7;margin:0;}
+.theory-p strong{color:var(--text);}
+.theory-p em{color:var(--amber);font-style:normal;}
+.theory-ex{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:.55rem .85rem;font-size:.62rem;color:var(--text-dim);font-family:'DM Mono',monospace;line-height:1.85;white-space:pre-wrap;}
+.theory-ex strong{color:var(--amber);}
+.theory-hr{height:1px;background:var(--border);}
+
+/* ── Scale card theory info ── */
+.scale-mood{font-size:.62rem;color:var(--play);letter-spacing:.06em;font-style:italic;}
+.scale-pattern{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--text-dim);letter-spacing:.1em;}
+.scale-desc{font-size:.68rem;color:var(--text-dim);line-height:1.65;}
+.scale-use,.scale-tip{font-size:.64rem;color:var(--text-dim);line-height:1.55;}
+.scale-use strong,.scale-tip strong{color:var(--amber);}
+.scale-tip{border-top:1px solid var(--border);padding-top:.5rem;}
+
+
+/* ── Song index ── */
+.song-index{background:var(--surface);border-bottom:1px solid var(--border);padding:.75rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;}
+.song-index-label{font-size:.58rem;text-transform:uppercase;letter-spacing:.15em;color:var(--text-dim);}
+.song-index-list{display:flex;flex-wrap:wrap;gap:.3rem;}
+.song-index-btn{font-size:.62rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:3px;background:transparent;color:var(--text-dim);cursor:pointer;font-family:'DM Mono',monospace;letter-spacing:.04em;transition:all .15s;text-align:left;}
+.song-index-btn:hover{border-color:var(--amber);color:var(--amber);}
+.song-index-btn.active-index{border-color:var(--amber);color:var(--amber);background:rgba(212,168,67,.08);}
+
+</style>
+</head>
+<body>
+
+<!-- Mobile audio unlock overlay — shown only on touch devices -->
+<div id="audio-unlock-overlay" style="display:none;">
+  <h2>Tap to Enable <em style="color:var(--amber);font-style:italic;">Sound</em></h2>
+  <p>Mobile browsers require a tap before playing audio. Tap the button below to unlock sound for this session.</p>
+  <button id="audio-unlock-btn">
+    <svg viewBox="0 0 16 16" fill="currentColor"><polygon points="3,2 14,8 3,14"/></svg>
+    Enable Sound
+  </button>
+</div>
+
+<header>
+  <h1>Piano <em>Chords</em>, Progressions &amp; Songs</h1>
+  <p>Right hand · Left hand · Sound · All keys</p>
+</header>
+<div class="tabs">
+  <button class="tab-btn active" id="btn-chords"       onclick="switchTab('chords')">⬛ Chords</button>
+  <button class="tab-btn"        id="btn-progressions" onclick="switchTab('progressions')">♩ Progressions</button>
+  <button class="tab-btn"        id="btn-songs"        onclick="switchTab('songs')">✝ Songs</button>
+  <button class="tab-btn"        id="btn-scales"       onclick="switchTab('scales')">&#9833; Scales</button>
+  <button class="tab-btn" id="btn-circle" onclick="switchTab('circle')">&#11044; Circle</button>
+</div>
+
+<!-- CHORD LIBRARY -->
+<div id="tab-chords">
+  <div class="search-wrap"><input type="text" id="searchInput" placeholder="Search chord name or type…" autocomplete="off"></div>
+  <div class="controls">
+    <span class="filter-group"><label>Root:</label><div id="rootFilters" style="display:flex;gap:.25rem;flex-wrap:wrap;justify-content:center;"></div></span>
+    <span class="filter-group" style="margin-left:1rem;"><label>Type:</label><div id="typeFilters" style="display:flex;gap:.25rem;flex-wrap:wrap;justify-content:center;"></div></span>
+  </div>
+  <div class="count-bar" id="countBar">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;">
+      <span id="countText"></span>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-swatch swatch-rh"></div>Right hand</div>
+        <div class="legend-item"><div class="legend-swatch swatch-lh"></div>Left hand</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+
+<!-- Metronome toggle button -->
+<div style="padding:.5rem 2rem;background:var(--surface);border-bottom:1px solid var(--border);">
+  <button class="metro-btn" id="metro-show-btn" style="font-size:.65rem;">&#9833; Metronome</button>
+</div>
+<!-- Metronome bar (hidden by default) -->
+<div class="metro-bar" id="metro-bar" style="display:none;">
+  <span class="metro-label">BPM</span>
+  <button class="metro-btn" id="metro-minus">&#8722;</button>
+  <span class="metro-bpm-val" id="metro-bpm-val">80</span>
+  <button class="metro-btn" id="metro-plus">+</button>
+  <input type="range" id="metro-slider" min="40" max="220" value="80" style="width:90px;">
+  <div id="metro-dots" style="display:flex;gap:.35rem;"></div>
+  <button class="metro-btn" id="metro-toggle">&#9654; Start</button>
+  <label class="arp-wrap" title="Play chord notes one at a time">
+    <input type="checkbox" id="arp-chk">
+    <div class="arp-pip"></div>
+    Arpeggio
+  </label>
+</div>
+<!-- PROGRESSIONS -->
+<div id="tab-progressions" style="display:none;">
+  <div class="prog-header">
+    <div class="prog-key-group">
+      <label>Key:</label>
+      <select id="progKey"></select>
+      <select id="progMode"><option value="major">Major</option><option value="minor">Minor</option></select>
+    </div>
+    <div class="prog-cat-group" id="catFilters"></div>
+  </div>
+  <div class="prog-section" id="progSection"></div>
+</div>
+
+
+<!-- SCALES -->
+<div id="tab-scales" style="display:none;">
+  <div class="scales-header">
+    <div style="display:flex;align-items:center;gap:.5rem;">
+      <label style="font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-dim);">Root:</label>
+      <select id="scaleRootSel"></select>
+    </div>
+    <div style="display:flex;align-items:center;gap:.5rem;">
+      <label style="font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-dim);">Type:</label>
+      <select id="scaleTypeSel">
+        <option value="all">All Types</option>
+        <option value="major">Major</option>
+        <option value="minor">Natural Minor</option>
+        <option value="harmonic">Harmonic Minor</option>
+        <option value="pentatonic_maj">Major Pentatonic</option>
+        <option value="pentatonic_min">Minor Pentatonic</option>
+        <option value="blues">Blues</option>
+        <option value="dorian">Dorian</option>
+        <option value="mixolydian">Mixolydian</option>
+      </select>
+    </div>
+  </div>
+  <div class="scales-grid" id="scalesGrid"></div>
+
+  <!-- Scale theory accordion -->
+  <div style="padding:1.5rem;display:flex;flex-direction:column;align-items:center;gap:.75rem;">
+    <div style="font-size:.6rem;text-transform:uppercase;letter-spacing:.2em;color:var(--text-dim);align-self:flex-start;">Scale Theory</div>
+    <div class="theory-sections" style="max-width:100%;">
+      <div class="theory-card">
+        <div class="theory-card-header" onclick="toggleTheory(this)"><span class="theory-card-title">What is a Scale?</span><span class="theory-card-arrow">&#9660;</span></div>
+        <div class="theory-card-body">
+          <p class="theory-p">A <strong>scale</strong> is a set of notes in a specific pattern of whole (W) and half (H) steps from root to octave. Change any interval and the scale's character changes entirely.</p>
+          <div class="theory-ex">C major: C &ndash; D &ndash; E &ndash; F &ndash; G &ndash; A &ndash; B &ndash; C
+Steps:     W    W    H    W    W    W    H</div>
+          <p class="theory-p">Scales are the source material for melodies, chords, and improvisation. Every chord in a key is built by stacking notes from that scale in thirds.</p>
+        </div>
+      </div>
+      <div class="theory-card">
+        <div class="theory-card-header" onclick="toggleTheory(this)"><span class="theory-card-title">Major vs Minor &mdash; The Core Difference</span><span class="theory-card-arrow">&#9660;</span></div>
+        <div class="theory-card-body">
+          <p class="theory-p">The most important difference is the <strong>3rd degree</strong>. A major 3rd (4 semitones) sounds bright. A minor 3rd (3 semitones) sounds darker. One semitone is all it takes.</p>
+          <div class="theory-ex">C <strong>major</strong>: C D <strong>E</strong>  F G A B   &larr; 4 semitones
+C <strong>minor</strong>: C D <strong>E&#9837;</strong> F G A&#9837; B&#9837;  &larr; 3 semitones</div>
+        </div>
+      </div>
+      <div class="theory-card">
+        <div class="theory-card-header" onclick="toggleTheory(this)"><span class="theory-card-title">Why Pentatonic Scales Work Everywhere</span><span class="theory-card-arrow">&#9660;</span></div>
+        <div class="theory-card-body">
+          <p class="theory-p">Pentatonic scales remove the 4th and 7th from the major scale. Those two notes form a dissonant tritone together &mdash; removing them means every remaining note sounds consonant against every other. Almost impossible to play a wrong note.</p>
+          <div class="theory-ex">Major scale:      C D E <strong>F</strong> G A <strong>B</strong>  &larr; F and B removed
+Major pentatonic: C D E   G A      &larr; 5 safe notes</div>
+        </div>
+      </div>
+      <div class="theory-card">
+        <div class="theory-card-header" onclick="toggleTheory(this)"><span class="theory-card-title">Modes &mdash; Dorian &amp; Mixolydian Explained</span><span class="theory-card-arrow">&#9660;</span></div>
+        <div class="theory-card-body">
+          <p class="theory-p">Modes are the same notes as a major scale but starting on a different degree. <em>Dorian</em> starts on degree 2 (minor with raised 6th &mdash; jazz/cool). <em>Mixolydian</em> starts on degree 5 (major with flat 7th &mdash; rock/gospel).</p>
+          <div class="theory-ex">C major:      C D E F G A B C
+D Dorian:     D E F G A <strong>B</strong> C D  &larr; raised 6th vs Bb
+G Mixolydian: G A B C D E <strong>F</strong> G  &larr; flat 7th vs F#</div>
+        </div>
+      </div>
+      <div class="theory-card">
+        <div class="theory-card-header" onclick="toggleTheory(this)"><span class="theory-card-title">The Blue Note &amp; Gospel Piano</span><span class="theory-card-arrow">&#9660;</span></div>
+        <div class="theory-card-body">
+          <p class="theory-p">The <strong>blue note</strong> (&#9837;5, tritone) is added to minor pentatonic to create the blues scale. It sits exactly 6 semitones from the root &mdash; maximum harmonic tension. Use it as a <em>passing tone</em> between the 4th and 5th, not as a landing note.</p>
+          <div class="theory-ex">A minor pentatonic: A  C  D     E  G
+A blues scale:      A  C  D  <strong>E&#9837;</strong>  E  G  &larr; blue note</div>
+        </div>
+      </div>
+      <div class="theory-card">
+        <div class="theory-card-header" onclick="toggleTheory(this)"><span class="theory-card-title">Scales in Worship Piano</span><span class="theory-card-arrow">&#9660;</span></div>
+        <div class="theory-card-body">
+          <p class="theory-p"><strong>1.</strong> Run the major scale of your key before playing &mdash; these are your safe notes for fills and melody.</p>
+          <div class="theory-hr"></div>
+          <p class="theory-p"><strong>2.</strong> Drop the 4th and 7th for pentatonic fills. No wrong notes, works over any chord in the key.</p>
+          <div class="theory-hr"></div>
+          <p class="theory-p"><strong>3.</strong> Switch to minor pentatonic over minor chords or bluesy progressions for that gospel soul.</p>
+          <div class="theory-hr"></div>
+          <p class="theory-p"><strong>4.</strong> Use harmonic minor over the V chord for dramatic tension before resolving to tonic.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CIRCLE OF FIFTHS -->
+<div id="tab-circle" style="display:none;">
+  <div class="circle-outer">
+    <svg id="circle-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="circle-legend">
+      <span><span class="ldot" style="background:#d4a843;"></span> Major key</span>
+      <span><span class="ldot" style="background:#6ab4d4;"></span> Relative minor</span>
+      <span><span class="ldot" style="background:#4aaa80;"></span> Selected</span>
+    </div>
+    <div class="circle-info" id="circle-info">
+      <div style="color:var(--text-dim);font-size:.72rem;text-align:center;">Tap any key to see its chords</div>
+    </div>
+    <div class="theory-sections">
+
+      <div class="theory-card">
+        <div class="theory-card-header" onclick="toggleTheory(this)">
+          <span class="theory-card-title">What is the Circle of Fifths?</span>
+          <span class="theory-card-arrow">&#9660;</span>
+        </div>
+        <div class="theory-card-body">
+          <p class="theory-p">The Circle of Fifths is a map of all 12 keys where each key is a <strong>perfect fifth</strong> apart from its neighbours. Moving <em>clockwise</em> adds one sharp. Moving <em>counter-clockwise</em> adds one flat.</p>
+          <div class="theory-ex">C &#8594; G &#8594; D &#8594; A &#8594; E &#8594; B &#8594; F#   (clockwise, sharps)
+C &#8594; F &#8594; B&#9837; &#8594; E&#9837; &#8594; A&#9837; &#8594; D&#9837; &#8594; G&#9837; (counter, flats)</div>
+          <p class="theory-p">The <em>outer ring</em> shows major keys. The <em>inner ring</em> shows their relative minor &mdash; same notes, different root. Tap any key to explore.</p>
+        </div>
+      </div>
+
+      <div class="theory-card">
+        <div class="theory-card-header" onclick="toggleTheory(this)">
+          <span class="theory-card-title">Perfect Fifths &amp; Why V&#8594;I Sounds So Good</span>
+          <span class="theory-card-arrow">&#9660;</span>
+        </div>
+        <div class="theory-card-body">
+          <p class="theory-p">A <strong>perfect fifth</strong> is a 3:2 frequency ratio &mdash; one of the simplest in music, which is why fifths sound open, stable, and consonant. The V chord is always a fifth above the tonic, making V&#8594;I the strongest resolution in Western music.</p>
+          <div class="theory-ex">C = 261 Hz,  G = 392 Hz,  ratio = <strong>3:2</strong>
+G major (V) always wants to resolve back to C major (I)</div>
+        </div>
+      </div>
+
+      <div class="theory-card">
+        <div class="theory-card-header" onclick="toggleTheory(this)">
+          <span class="theory-card-title">Key Signatures &mdash; Sharps &amp; Flats</span>
+          <span class="theory-card-arrow">&#9660;</span>
+        </div>
+        <div class="theory-card-body">
+          <p class="theory-p">Each clockwise step <strong>adds one sharp</strong>. Each counter-clockwise step <strong>adds one flat</strong>. C major at the top has none.</p>
+          <div class="theory-ex">Sharps order: <strong>F C G D A E B</strong>
+Flats order:  <strong>B E A D G C F</strong>  (the reverse)</div>
+          <p class="theory-p">Keys at the bottom (F#/G&#9837;) are <em>enharmonic</em> &mdash; identical sound, different spelling. F# major (6 sharps) = G&#9837; major (6 flats).</p>
+        </div>
+      </div>
+
+      <div class="theory-card">
+        <div class="theory-card-header" onclick="toggleTheory(this)">
+          <span class="theory-card-title">Relative Major &amp; Minor Keys</span>
+          <span class="theory-card-arrow">&#9660;</span>
+        </div>
+        <div class="theory-card-body">
+          <p class="theory-p">Every major key has a <strong>relative minor</strong> using exactly the same notes, starting on the 6th degree. They share all the same chords.</p>
+          <div class="theory-ex">C major: C D E F G A B  &#8594;  A minor: A B C D E F G
+G major: G A B C D E F#  &#8594;  E minor: E F# G A B C D</div>
+          <p class="theory-p">This is why songs move freely between a major key and its relative minor &mdash; they share all the same notes. Many worship songs use this for contrast: hopeful major chorus, introspective minor verse.</p>
+        </div>
+      </div>
+
+      <div class="theory-card">
+        <div class="theory-card-header" onclick="toggleTheory(this)">
+          <span class="theory-card-title">Diatonic Chords &mdash; The 7 Chords of Every Key</span>
+          <span class="theory-card-arrow">&#9660;</span>
+        </div>
+        <div class="theory-card-body">
+          <p class="theory-p">Every major key has <strong>7 diatonic chords</strong> &mdash; one built on each scale degree. Tap any key on the circle above to see them instantly.</p>
+          <div class="theory-ex">Key of C:  <strong>I</strong>    ii   iii   <strong>IV</strong>   <strong>V</strong>   vi   vii&#176;
+Chords:    <strong>C</strong>    Dm   Em    <strong>F</strong>    <strong>G</strong>   Am   Bdim
+Quality:  maj   min  min   maj  maj  min   dim</div>
+          <p class="theory-p">I, IV, V are <em>major</em>. ii, iii, vi are <em>minor</em>. The most-used worship progressions all draw from these seven.</p>
+        </div>
+      </div>
+
+      <div class="theory-card">
+        <div class="theory-card-header" onclick="toggleTheory(this)">
+          <span class="theory-card-title">Modulation &mdash; Changing Keys</span>
+          <span class="theory-card-arrow">&#9660;</span>
+        </div>
+        <div class="theory-card-body">
+          <p class="theory-p">Adjacent keys on the circle share 6 of 7 notes &mdash; moving between them feels smooth. Keys far apart share fewer notes and sound more dramatic.</p>
+          <p class="theory-p"><em>Worship tip:</em> Many songs modulate up a half or whole step in the final chorus. Moving one step clockwise (adding one sharp) is the smoothest possible key change &mdash; fresh but familiar.</p>
+        </div>
+      </div>
+
+      <div class="theory-card">
+        <div class="theory-card-header" onclick="toggleTheory(this)">
+          <span class="theory-card-title">Common Progressions Explained</span>
+          <span class="theory-card-arrow">&#9660;</span>
+        </div>
+        <div class="theory-card-body">
+          <p class="theory-p"><strong>I&ndash;V&ndash;vi&ndash;IV</strong> &mdash; V creates tension, vi adds emotion, IV breathes before resolving home. Used in hundreds of worship songs.</p>
+          <div class="theory-hr"></div>
+          <p class="theory-p"><strong>I&ndash;IV&ndash;V</strong> &mdash; The oldest progression in Western music. IV and V are adjacent to I on the circle &mdash; maximum harmonic closeness.</p>
+          <div class="theory-hr"></div>
+          <p class="theory-p"><strong>Plagal cadence (IV&#8594;I)</strong> &mdash; The &ldquo;Amen&rdquo; cadence. IV is immediately left of I on the circle &mdash; peaceful, conclusive, used at the end of hymns for centuries.</p>
+        </div>
+      </div>
+
+      <div class="theory-card">
+        <div class="theory-card-header" onclick="toggleTheory(this)">
+          <span class="theory-card-title">How to Use This for Worship Piano</span>
+          <span class="theory-card-arrow">&#9660;</span>
+        </div>
+        <div class="theory-card-body">
+          <p class="theory-p"><strong>1. Tap any key</strong> above to instantly see its 7 diatonic chords. Tap any chord pill to hear it. This is your chord palette for any song in that key.</p>
+          <div class="theory-hr"></div>
+          <p class="theory-p"><strong>2. I, IV, V are your anchors.</strong> These three major chords work together in any key. Most simple worship songs use only these.</p>
+          <div class="theory-hr"></div>
+          <p class="theory-p"><strong>3. vi adds emotion.</strong> Moving I&#8594;vi (e.g. G&#8594;Em) is one of the most evocative moves in worship &mdash; hopeful becomes tender.</p>
+          <div class="theory-hr"></div>
+          <p class="theory-p"><strong>4. Neighbouring keys feel smooth.</strong> If a song needs a lift, modulate one step clockwise. You keep 6 of the same notes but gain freshness.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SONGS -->
+<div id="tab-songs" style="display:none;">
+  <div class="songs-header" style="padding:1rem 1.25rem;display:flex;flex-direction:column;gap:.75rem;background:var(--surface);border-bottom:1px solid var(--border);">
+    <div style="display:flex;gap:.5rem;align-items:center;width:100%;">
+      <input type="text" id="songSearch" placeholder="Search song title or artist…" style="flex:1;min-width:0;" autocomplete="off">
+      <div class="view-toggle">
+        <button class="view-btn active" id="viewBtnPiano" onclick="setSongView('piano')" title="Piano view">🎹</button>
+        <button class="view-btn" id="viewBtnGrid" onclick="setSongView('grid')" title="Grid view">⊞</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:.5rem;width:100%;">
+      <label style="font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-dim);white-space:nowrap;flex-shrink:0;">Artist:</label>
+      <select id="songArtistFilter" style="flex:1;min-width:0;"><option value="">All Artists</option></select>
+      <span id="songCount" style="font-size:.62rem;color:var(--text-dim);white-space:nowrap;flex-shrink:0;"></span>
+    </div>
+  </div>
+  <div class="song-index" id="songIndex" style="display:none;"><div class="song-index-label">All Songs</div><div class="song-index-list" id="songIndexList"></div></div>
+  <div class="songs-section" id="songsSection"></div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════════════════
+// AUDIO — The stop bug fix: we close() the AudioContext to instantly silence
+// all pre-scheduled audio, then recreate it fresh on next play.
+// ══════════════════════════════════════════════════════════════════════════════
+let audioCtx = null;
+let playbackId = 0; // incremented on every stop so stale callbacks abort
+
+function getACtx() {
+  if (!audioCtx || audioCtx.state === 'closed') {
+    // Only create a new context here if we are already inside a user gesture.
+    // On mobile this will have been pre-created by the unlock overlay tap.
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    } catch(e) {
+      console.warn('AudioContext creation failed:', e);
+      return null;
+    }
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+  return audioCtx;
+}
+
+function stopAll() {
+  playbackId++; // invalidate any in-flight onStep callbacks
+  if (audioCtx && audioCtx.state !== 'closed') {
+    try { audioCtx.close(); } catch(e){}
+  }
+  audioCtx = null;
+  progTimeouts.forEach(clearTimeout);
+  progTimeouts = [];
+}
+
+let progTimeouts = [];
+
+function midiFreq(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
+function noteToMidi(ni, oct) { return ni + oct * 12 + 12; }
+
+function playNote(ctx, freq, t, dur, vol) {
+  if (!ctx) return;
+  const gain = ctx.createGain();
+  const filt = ctx.createBiquadFilter();
+  filt.type = 'lowpass';
+  filt.frequency.setValueAtTime(2600, t);
+  filt.frequency.exponentialRampToValueAtTime(900, t + 0.3);
+  filt.Q.value = 0.5;
+  filt.connect(gain);
+  gain.connect(ctx.destination);
+  [['sawtooth', 0.35, false], ['triangle', 0.5, false], ['triangle', 0.15, true]].forEach(([type, g, sub]) => {
+    const o = ctx.createOscillator(), og = ctx.createGain();
+    og.gain.value = g; o.type = type;
+    o.frequency.value = sub ? freq / 2 : freq;
+    o.connect(og); og.connect(filt);
+    o.start(t); o.stop(t + dur + 0.1);
+  });
+  gain.gain.setValueAtTime(0, t);
+  gain.gain.linearRampToValueAtTime(vol, t + 0.008);
+  gain.gain.exponentialRampToValueAtTime(vol * 0.4, t + 0.16);
+  gain.gain.setValueAtTime(vol * 0.4, Math.max(t + 0.2, t + dur - 1.0));
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+}
+
+function playFullChord(rhIdx, lhIdx, dur, tStart) {
+  const ctx = getACtx();
+  const t = tStart != null ? tStart : ctx.currentTime + 0.02;
+  const v = 0.14 / Math.sqrt(Math.max(1, rhIdx.length));
+  rhIdx.forEach(ni => playNote(ctx, midiFreq(noteToMidi(ni % 12, 4)), t, dur, v));
+  lhIdx.forEach(ni => playNote(ctx, midiFreq(noteToMidi(ni % 12, 3)), t, dur * 1.1, 0.09));
+}
+
+function playSequence(steps, bpm, onStep, onDone) {
+  stopAll(); // clears previous, creates fresh context
+  const myId = ++playbackId;
+  const ctx = getACtx();
+  const spb = 60 / bpm;
+  const chDur = spb * 2;
+  const gap = 0.05;
+
+  steps.forEach((s, i) => {
+    const t = ctx.currentTime + 0.06 + i * (chDur + gap);
+    playFullChord(s.rh, s.lh, chDur * 0.9, t);
+    const ms = i * (chDur + gap) * 1000;
+    const tid = setTimeout(() => {
+      if (playbackId !== myId) return; // stale — already stopped
+      onStep && onStep(i);
+      if (i === steps.length - 1) {
+        const endTid = setTimeout(() => {
+          if (playbackId !== myId) return;
+          onDone && onDone();
+        }, chDur * 1000 + 200);
+        progTimeouts.push(endTid);
+      }
+    }, ms);
+    progTimeouts.push(tid);
+  });
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════════════════════════════════
+const NOTES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const NOTE_DISPLAY = {'C#':'C#/D♭','D#':'D#/E♭','F#':'F#/G♭','G#':'G#/A♭','A#':'A#/B♭'};
+
+const CHORD_TYPES = [
+  {id:'maj',    label:'Major',        symbol:'',      intervals:[0,4,7],          inames:['1','3','5']},
+  {id:'min',    label:'Minor',        symbol:'m',     intervals:[0,3,7],          inames:['1','♭3','5']},
+  {id:'dim',    label:'Diminished',   symbol:'°',     intervals:[0,3,6],          inames:['1','♭3','♭5']},
+  {id:'aug',    label:'Augmented',    symbol:'+',     intervals:[0,4,8],          inames:['1','3','#5']},
+  {id:'sus2',   label:'Sus2',         symbol:'sus2',  intervals:[0,2,7],          inames:['1','2','5']},
+  {id:'sus4',   label:'Sus4',         symbol:'sus4',  intervals:[0,5,7],          inames:['1','4','5']},
+  {id:'maj7',   label:'Major 7th',    symbol:'maj7',  intervals:[0,4,7,11],       inames:['1','3','5','7']},
+  {id:'min7',   label:'Minor 7th',    symbol:'m7',    intervals:[0,3,7,10],       inames:['1','♭3','5','♭7']},
+  {id:'dom7',   label:'Dominant 7th', symbol:'7',     intervals:[0,4,7,10],       inames:['1','3','5','♭7']},
+  {id:'dim7',   label:'Dim 7th',      symbol:'°7',    intervals:[0,3,6,9],        inames:['1','♭3','♭5','𝄫7']},
+  {id:'hdim7',  label:'Half-Dim 7th', symbol:'ø7',    intervals:[0,3,6,10],       inames:['1','♭3','♭5','♭7']},
+  {id:'minmaj7',label:'Minor Maj7',   symbol:'mMaj7', intervals:[0,3,7,11],       inames:['1','♭3','5','7']},
+  {id:'augmaj7',label:'Aug Maj7',     symbol:'+maj7', intervals:[0,4,8,11],       inames:['1','3','#5','7']},
+  {id:'maj6',   label:'Major 6th',    symbol:'6',     intervals:[0,4,7,9],        inames:['1','3','5','6']},
+  {id:'min6',   label:'Minor 6th',    symbol:'m6',    intervals:[0,3,7,9],        inames:['1','♭3','5','6']},
+  {id:'dom9',   label:'Dominant 9th', symbol:'9',     intervals:[0,4,7,10,14],    inames:['1','3','5','♭7','9']},
+  {id:'maj9',   label:'Major 9th',    symbol:'maj9',  intervals:[0,4,7,11,14],    inames:['1','3','5','7','9']},
+  {id:'min9',   label:'Minor 9th',    symbol:'m9',    intervals:[0,3,7,10,14],    inames:['1','♭3','5','♭7','9']},
+  {id:'add9',   label:'Add 9',        symbol:'add9',  intervals:[0,4,7,14],       inames:['1','3','5','9']},
+  {id:'dom11',  label:'Dominant 11th',symbol:'11',    intervals:[0,4,7,10,14,17], inames:['1','3','5','♭7','9','11']},
+  {id:'maj11',  label:'Major 11th',   symbol:'maj11', intervals:[0,4,7,11,14,17], inames:['1','3','5','7','9','11']},
+  {id:'min11',  label:'Minor 11th',   symbol:'m11',   intervals:[0,3,7,10,14,17], inames:['1','♭3','5','♭7','9','11']},
+  {id:'power',  label:'Power',        symbol:'5',     intervals:[0,7],            inames:['1','5']},
+];
+const CT_MAP = Object.fromEntries(CHORD_TYPES.map(ct => [ct.id, ct]));
+
+const OCTAVE_LAYOUT = [
+  {note:'C',type:'white',idx:0},{note:'C#',type:'black',idx:1},
+  {note:'D',type:'white',idx:2},{note:'D#',type:'black',idx:3},
+  {note:'E',type:'white',idx:4},{note:'F',type:'white',idx:5},
+  {note:'F#',type:'black',idx:6},{note:'G',type:'white',idx:7},
+  {note:'G#',type:'black',idx:8},{note:'A',type:'white',idx:9},
+  {note:'A#',type:'black',idx:10},{note:'B',type:'white',idx:11},
+];
+
+function getLHIv(id) {
+  if (id==='dim'||id==='dim7') return [0,6];
+  if (id==='aug'||id==='augmaj7') return [0,8];
+  return [0,7];
+}
+
+function buildPiano(rhSet, lhSet, mini) {
+  var cls = mini ? 'mini-piano' : 'piano';
+  var h = '<div class="' + cls + '">';
+  var octaves = mini ? 1 : 2;
+  for (var o = 0; o < octaves; o++) {
+    for (var ki = 0; ki < OCTAVE_LAYOUT.length; ki++) {
+      var k = OCTAVE_LAYOUT[ki];
+      var isRH = rhSet && rhSet.has(k.idx);
+      var isLH = lhSet && lhSet.has(k.idx) && !isRH;
+      var c = isRH ? 'rh' : isLH ? 'lh' : '';
+      var lbl = (isRH || isLH) ? '<div class="key-label">' + k.note + '</div>' : '';
+      h += '<div class="key ' + k.type + ' ' + c + '">' + lbl + '</div>';
+    }
+  }
+  return h + '</div>';
+}
+
+function semiSet(ri, ivs) { return new Set(ivs.map(i => (ri+i)%12)); }
+
+// Diatonic helpers
+const MAJ_SCALE=[0,2,4,5,7,9,11], MIN_SCALE=[0,2,3,5,7,8,10];
+const MAJ_Q=['maj','min','min','maj','dom7','min','dim'];
+const MIN_Q=['min','dim','maj','min','min','maj','maj'];
+const ROM_M=['I','ii','iii','IV','V','vi','vii°'];
+const ROM_m=['i','ii°','III','iv','v','VI','VII'];
+
+function getDiatonic(ri, mode) {
+  const sc = mode==='major'?MAJ_SCALE:MIN_SCALE;
+  const qu = mode==='major'?MAJ_Q:MIN_Q;
+  const ro = mode==='major'?ROM_M:ROM_m;
+  return sc.map((s,d) => {
+    const ni=(ri+s)%12; const ct=CT_MAP[qu[d]];
+    return {degree:d,roman:ro[d],noteIdx:ni,noteName:NOTES[ni],ct,
+      chordName:NOTES[ni]+ct.symbol,noteNames:ct.intervals.map(i=>NOTES[(ni+i)%12])};
+  });
+}
+
+// Parse chord name string → {rootIdx, ctId, ct}
+function parseChord(name) {
+  const m = name.match(/^([A-G][#b]?)(m7|maj7|m9|maj9|sus2|sus4|add9|dim7|dim|aug|m|7|9)?$/);
+  if (!m) return null;
+  const flat={'Cb':'B','Db':'C#','Eb':'D#','Fb':'E','Gb':'F#','Ab':'G#','Bb':'A#'};
+  const rn = flat[m[1]] || m[1];
+  const ri = NOTES.indexOf(rn);
+  if (ri < 0) return null;
+  const sfxMap={'m':'min','m7':'min7','maj7':'maj7','m9':'min9','maj9':'maj9',
+    'sus2':'sus2','sus4':'sus4','add9':'add9','dim':'dim','dim7':'dim7','aug':'aug','7':'dom7','9':'dom9','':'maj'};
+  const ctId = sfxMap[m[2]||''] || 'maj';
+  return {rootIdx:ri, rootName:rn, ctId, ct:CT_MAP[ctId]};
+}
+
+// ── PROGRESSIONS DATA ────────────────────────────────────────────────────────
+const PROGRESSIONS = [
+  {cat:'Pop & Rock',name:'I–V–vi–IV (Extended)',mood:'happy',moodLabel:'Uplifting',
+   degM:[0,4,5,3,0,4,2,3],romM:['I','V','vi','IV','I','V','iii','IV'],
+   degm:[0,4,5,2,0,4,6,2],romm:['i','v','VI','III','i','v','VII','III'],
+   desc:"The world's most-used progression, extended to 8 chords. The iii in bar 7 adds warmth before landing back on IV. Verse and chorus of hundreds of songs.",
+   examples:"Let It Be · Don't Stop Believin' · Someone Like You · No Woman No Cry"},
+  {cat:'Pop & Rock',name:'I–IV–V–I (Full Phrase)',mood:'happy',moodLabel:'Classic',
+   degM:[0,3,4,0,3,0,4,0],romM:['I','IV','V','I','IV','I','V','I'],
+   degm:[0,3,4,0,3,0,4,0],romm:['i','iv','v','i','iv','i','v','i'],
+   desc:"The classic three-chord progression expanded to a full 8-bar phrase. The double return to I gives a satisfying sense of arrival. Foundation of blues, rock, and folk.",
+   examples:"Twist and Shout · Johnny B. Goode · La Bamba · Brown Eyed Girl"},
+  {cat:'Pop & Rock',name:'vi–IV–I–V (Anthemic Full)',mood:'happy',moodLabel:'Anthemic',
+   degM:[5,3,0,4,5,3,2,4],romM:['vi','IV','I','V','vi','IV','iii','V'],
+   degm:[0,5,2,6,0,5,4,6],romm:['i','VI','III','VII','i','VI','v','VII'],
+   desc:"Starts on the relative minor for emotional depth, builds through IV and I, then adds a iii chord before the final V push. Creates a bigger arc than the basic version.",
+   examples:"Africa (Toto) · Take Me to Church · Demons · Pompeii"},
+  {cat:'Jazz & Blues',name:'ii–V–I (Jazz Full Phrase)',mood:'groovy',moodLabel:'Jazz Essential',
+   degM:[1,4,0,0,1,4,0,4],romM:['ii','V','I','I','ii','V','I','V'],
+   degm:[1,4,0,0,1,4,0,4],romm:['ii°','v','i','i','ii°','v','i','v'],
+   desc:"The ii–V–I extended to a full 8-bar jazz phrase. The progression repeats and ends on V (the turnaround), ready to loop again. The heartbeat of jazz harmony.",
+   examples:"Autumn Leaves · Fly Me to the Moon · All the Things You Are"},
+  {cat:'Jazz & Blues',name:'12-Bar Blues',mood:'groovy',moodLabel:'Blues',
+   degM:[0,0,0,0,3,3,0,0,4,3,0,4],romM:['I','I','I','I','IV','IV','I','I','V','IV','I','V'],
+   degm:[0,0,0,0,3,3,0,0,4,3,0,4],romm:['i','i','i','i','iv','iv','i','i','v','iv','i','v'],
+   desc:"The classic 12-bar blues form — kept at its full natural length. I establishes home, IV provides contrast, V creates tension, then the turnaround sets up the next round.",
+   examples:"Hound Dog · Johnny B. Goode · Pride and Joy · Sweet Home Chicago"},
+  {cat:'Gospel & Christian',name:'I–IV–I–V–I–IV–V–I',mood:'gospel',moodLabel:'Devotional',
+   degM:[0,3,0,4,0,3,4,0],romM:['I','IV','I','V','I','IV','V','I'],
+   degm:[0,3,0,4,0,3,4,0],romm:['i','iv','i','v','i','iv','v','i'],
+   desc:"The Amen cadence expanded to a full 8-bar hymn phrase. Both the plagal (IV→I) and authentic (V→I) cadences appear. The double IV→I gives that signature sacred warmth.",
+   examples:"Hymn verses · Amazing Grace · How Great Thou Art · Great Is Thy Faithfulness"},
+  {cat:'Gospel & Christian',name:'I–IV–vi–V–I–IV–ii–V',mood:'gospel',moodLabel:'Uplifting',
+   degM:[0,3,5,4,0,3,1,4],romM:['I','IV','vi','V','I','IV','ii','V'],
+   degm:[0,3,5,4,0,3,1,4],romm:['i','iv','VI','v','i','iv','ii°','v'],
+   desc:"The gospel turnaround with a full second phrase. The ii chord in bar 7 adds jazz sophistication before the final V. Contemporary worship gold — rich, warm, and powerful.",
+   examples:"Way Maker · Goodness of God · Reckless Love · What a Beautiful Name"},
+  {cat:'Gospel & Christian',name:'IV–I–vi–V–IV–I–IV–I',mood:'gospel',moodLabel:'Joyful',
+   degM:[3,0,5,4,3,0,3,0],romM:['IV','I','vi','V','IV','I','IV','I'],
+   degm:[3,0,5,4,3,0,3,0],romm:['iv','i','VI','v','iv','i','iv','i'],
+   desc:"Opens on IV for that warm church-hall feel, adds vi for emotional depth, then doubles back through IV→I for a joyful, confident landing. Feels like a full gospel choir phrase.",
+   examples:"Southern gospel · Joyful hymns · How Great Is Our God"},
+  {cat:'Gospel & Christian',name:'I–iii–IV–V–vi–IV–I–V',mood:'gospel',moodLabel:'Worshipful',
+   degM:[0,2,3,4,5,3,0,4],romM:['I','iii','IV','V','vi','IV','I','V'],
+   degm:[0,2,3,4,5,3,0,4],romm:['i','III','iv','v','VI','iv','i','v'],
+   desc:"The iii adds tenderness early, the progression climbs through IV and V, dips into vi for emotion, then sweeps back home through IV→I→V. A full arc of worship.",
+   examples:"Hillsong United · Elevation Worship · Bethel Music · Holy Spirit"},
+  {cat:'Cinematic',name:'i–VI–III–VII–i–VI–iv–V',mood:'epic',moodLabel:'Epic',
+   degM:[0,5,2,6,0,5,3,4],romM:['i','VI','III','VII','i','VI','iv','V'],
+   degm:[0,5,2,6,0,5,3,4],romm:['i','VI','III','VII','i','VI','iv','V'],
+   desc:"The epic minor progression extended to 8 bars. The iv in bar 7 adds genuine darkness before V sets up a powerful resolve. Grand, cinematic, unstoppable momentum.",
+   examples:"Stairway to Heaven · Sound of Silence · film scores · game soundtracks"},
+  {cat:'Emotional',name:'i–VII–VI–VII–i–VI–iv–i',mood:'sad',moodLabel:'Melancholic',
+   degM:[0,6,5,6,0,5,3,0],romM:['i','VII','VI','VII','i','VI','iv','i'],
+   degm:[0,6,5,6,0,5,3,0],romm:['i','VII','VI','VII','i','VI','iv','i'],
+   desc:"Hauntingly cyclical in the first half, then the iv in bar 7 deepens the sorrow before resolving to i. Unlike the short version, this actually lands — giving a sense of acceptance.",
+   examples:"Mad World · Losing My Religion · The Sound of Silence · Hallelujah"},
+  {cat:'Soul & R&B',name:'I–iii–IV–V–vi–ii–V–I',mood:'groovy',moodLabel:'Soulful',
+   degM:[0,2,3,4,5,1,4,0],romM:['I','iii','IV','V','vi','ii','V','I'],
+   degm:[0,2,3,4,5,1,4,0],romm:['i','III','iv','v','VI','ii°','v','i'],
+   desc:"A rich soul phrase that climbs through the diatonic chords, touches the vi for emotion, uses the ii as a jazz-flavoured sub before V, then resolves fully to I. Sophisticated and warm.",
+   examples:"I Will Always Love You · Stand by Me · Lean on Me · Ain't No Sunshine"},
+  {cat:'Dreamy',name:'I–iii–vi–IV–I–V–iii–IV',mood:'dreamy',moodLabel:'Floating',
+   degM:[0,2,5,3,0,4,2,3],romM:['I','iii','vi','IV','I','V','iii','IV'],
+   degm:[0,2,5,3,0,4,2,3],romm:['i','III','VI','iv','i','v','III','iv'],
+   desc:"Eight bars of suspended, floating harmony. The iii–vi pair creates an ethereal quality, V adds a gentle lift, then iii–IV lands softly. Never fully settles — always hovering.",
+   examples:"Indie · ambient · dream pop · introspective worship"},
+];
+const CATEGORIES = [...new Set(PROGRESSIONS.map(p=>p.cat))];
+
+// ── SONGS DATA ───────────────────────────────────────────────────────────────
+const SONGS = [
+  // ── Bethel ────────────────────────────────────────────────────────────────
+  {title:"Reckless Love",artist:"Cory Asbury / Bethel Music",badge:"badge-bethel",badgeLabel:"Bethel",
+   key:"A",time:"4/4",bpm:72,
+   tip:"Gentle flowing feel. LH holds root+5th as whole notes while RH plays the chord. The F#m gives the song its emotional weight.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"A",lyric:"I couldn't earn it"},
+       {name:"E",lyric:"and I don't deserve it"},
+       {name:"F#m",lyric:"still You give Yourself"},
+       {name:"D",lyric:"away"},
+       {name:"A",lyric:"Oh the overwhelming"},
+       {name:"E",lyric:"never-ending"},
+       {name:"F#m",lyric:"reckless love"},
+       {name:"D",lyric:"of God"},
+     ]},
+     {label:"Pre-Chorus",chords:[
+       {name:"F#m",lyric:"Oh it chases me down"},
+       {name:"D",lyric:"fights 'til I'm found"},
+       {name:"A",lyric:"leaves the ninety-nine"},
+       {name:"E",lyric:""},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"A",lyric:"Oh the overwhelming"},
+       {name:"E",lyric:"never-ending"},
+       {name:"D",lyric:"reckless love of God"},
+       {name:"A",lyric:""},
+       {name:"F#m",lyric:"It chases me down"},
+       {name:"E",lyric:"fights 'til I'm found"},
+       {name:"D",lyric:"leaves the ninety-nine"},
+       {name:"E",lyric:""},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"D",lyric:"There's no shadow You"},
+       {name:"A",lyric:"won't light up"},
+       {name:"E",lyric:"mountain You won't"},
+       {name:"F#m",lyric:"climb up"},
+       {name:"D",lyric:"coming after me"},
+       {name:"A",lyric:""},
+       {name:"E",lyric:""},
+       {name:"E",lyric:""},
+     ]},
+   ]},
+  {title:"Goodness of God",artist:"Jenn Johnson / Bethel Music",badge:"badge-bethel",badgeLabel:"Bethel",
+   key:"B",time:"4/4",bpm:68,
+   tip:"Slow and reverent. Play the verse very softly. The chorus swells — add octaves in the LH and fuller voicings in the RH.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"B",lyric:"I love You Lord"},
+       {name:"E",lyric:"Oh Your mercy never fails me"},
+       {name:"B",lyric:"All my days"},
+       {name:"E",lyric:"I've been held in Your hands"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"E",lyric:"All my life You have been faithful"},
+       {name:"B",lyric:""},
+       {name:"F#m",lyric:"All my life You have been so so good"},
+       {name:"E",lyric:""},
+       {name:"E",lyric:"With every breath that I am able"},
+       {name:"B",lyric:""},
+       {name:"F#m",lyric:"I will sing of the goodness of God"},
+       {name:"E",lyric:""},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"E",lyric:"And Your goodness is running after"},
+       {name:"B",lyric:"it's running after me"},
+       {name:"F#m",lyric:"Your goodness is running after"},
+       {name:"E",lyric:"running after me"},
+     ]},
+   ]},
+  {title:"Way Maker",artist:"Sinach / arr. Bethel / Leeland",badge:"badge-bethel",badgeLabel:"Bethel / Leeland",
+   key:"E",time:"4/4",bpm:76,
+   tip:"One loop throughout! Focus on dynamics — barely play the verse, build to full sound by the chorus.",
+   sections:[
+     {label:"Main Loop (Verse/Chorus/Bridge)",chords:[
+       {name:"E",lyric:"You are the way maker"},
+       {name:"A",lyric:"miracle worker"},
+       {name:"B",lyric:"promise keeper"},
+       {name:"F#m",lyric:"light in the darkness"},
+     ]},
+     {label:"Extended Chorus",chords:[
+       {name:"E",lyric:"That is who You are"},
+       {name:"A",lyric:""},
+       {name:"B",lyric:""},
+       {name:"F#m",lyric:""},
+       {name:"E",lyric:"That is who You are"},
+       {name:"A",lyric:""},
+       {name:"B",lyric:""},
+       {name:"B",lyric:""},
+     ]},
+   ]},
+  {title:"Raise a Hallelujah",artist:"Bethel Music",badge:"badge-bethel",badgeLabel:"Bethel",
+   key:"G",time:"4/4",bpm:80,
+   tip:"Upbeat and driving. The chorus should feel triumphant — play with confidence.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"G",lyric:"I raise a hallelujah"},
+       {name:"Em",lyric:"in the presence of my enemies"},
+       {name:"C",lyric:"I raise a hallelujah"},
+       {name:"D",lyric:"louder than the unbelief"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"G",lyric:"I'm gonna sing in the middle"},
+       {name:"Em",lyric:"of the storm"},
+       {name:"C",lyric:"louder and louder"},
+       {name:"D",lyric:"you're gonna hear my praises roar"},
+       {name:"G",lyric:"Up from the ashes"},
+       {name:"Em",lyric:"hope will arise"},
+       {name:"C",lyric:"death is defeated"},
+       {name:"D",lyric:"the King is alive"},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"Em",lyric:"Sing a little louder"},
+       {name:"C",lyric:"in the presence of my enemies"},
+       {name:"G",lyric:"Sing a little louder"},
+       {name:"D",lyric:"louder than the unbelief"},
+       {name:"Em",lyric:"Sing a little louder"},
+       {name:"C",lyric:"my weapon is a melody"},
+       {name:"D",lyric:"Sing a little louder"},
+       {name:"D",lyric:"Heaven comes to fight for me"},
+     ]},
+   ]},
+  {title:"Holy Spirit",artist:"Bethel Music / Kari Jobe",badge:"badge-bethel",badgeLabel:"Bethel",
+   key:"G",time:"4/4",bpm:66,
+   tip:"Very intimate and piano-led. Start sparse. Use sustain pedal throughout. Build gently into the chorus.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"G",lyric:"There's nothing worth more"},
+       {name:"D",lyric:"that could ever come close"},
+       {name:"Em",lyric:"No thing can compare"},
+       {name:"C",lyric:"You're our living hope"},
+       {name:"G",lyric:"Your presence Lord"},
+       {name:"D",lyric:""},
+       {name:"C",lyric:""},
+       {name:"C",lyric:""},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"Em",lyric:"Holy Spirit You are welcome here"},
+       {name:"C",lyric:"come flood this place"},
+       {name:"G",lyric:"and fill the atmosphere"},
+       {name:"D",lyric:""},
+       {name:"Em",lyric:"Your glory God"},
+       {name:"C",lyric:"is what our hearts long for"},
+       {name:"G",lyric:"to be overcome"},
+       {name:"D",lyric:"by Your presence Lord"},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"C",lyric:"Let us become more aware"},
+       {name:"G",lyric:"of Your presence"},
+       {name:"D",lyric:"Let us experience"},
+       {name:"Em",lyric:"the glory of Your goodness"},
+     ]},
+   ]},
+  {title:"This Is Amazing Grace",artist:"Phil Wickham / Bethel",badge:"badge-bethel",badgeLabel:"Bethel",
+   key:"G",time:"4/4",bpm:84,
+   tip:"Energetic and joyful. Drive the chorus with confident eighth-note patterns.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"G",lyric:"Who breaks the power"},
+       {name:"D",lyric:"of sin and darkness"},
+       {name:"Am",lyric:"whose love is mighty"},
+       {name:"C",lyric:"and so much stronger"},
+     ]},
+     {label:"Pre-Chorus",chords:[
+       {name:"Am",lyric:"This is amazing grace"},
+       {name:"C",lyric:"this is unfailing love"},
+       {name:"G",lyric:"that You would take my place"},
+       {name:"D",lyric:"that You would bear my cross"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"G",lyric:"This is amazing grace"},
+       {name:"D",lyric:"this is unfailing love"},
+       {name:"Em",lyric:"that You would take my place"},
+       {name:"C",lyric:"that You would bear my cross"},
+       {name:"G",lyric:"You laid down Your life"},
+       {name:"D",lyric:"that I would be set free"},
+       {name:"C",lyric:"Jesus I sing for"},
+       {name:"C",lyric:"all that You've done for me"},
+     ]},
+   ]},
+  {title:"Forever (We Sing Hallelujah)",artist:"Kari Jobe / Bethel",badge:"badge-bethel",badgeLabel:"Bethel",
+   key:"E",time:"4/4",bpm:72,
+   tip:"Opens quietly and builds enormously. The bridge is the defining moment — hold the E chord before the final chorus.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"E",lyric:"The moon and stars"},
+       {name:"A",lyric:"they wept"},
+       {name:"E",lyric:"the morning sun"},
+       {name:"A",lyric:"was dead"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"E",lyric:"We sing hallelujah"},
+       {name:"B",lyric:"we sing hallelujah"},
+       {name:"A",lyric:"we sing hallelujah"},
+       {name:"E",lyric:"the Lamb has overcome"},
+       {name:"E",lyric:""},
+       {name:"B",lyric:""},
+       {name:"A",lyric:""},
+       {name:"A",lyric:""},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"A",lyric:"He is risen"},
+       {name:"E",lyric:"He is risen"},
+       {name:"B",lyric:"He is risen from the dead"},
+       {name:"F#m",lyric:""},
+       {name:"A",lyric:"He is risen"},
+       {name:"E",lyric:"He is risen"},
+       {name:"B",lyric:""},
+       {name:"B",lyric:""},
+     ]},
+   ]},
+  {title:"No Longer Slaves",artist:"Jonathan David Helser / Bethel",badge:"badge-bethel",badgeLabel:"Bethel",
+   key:"Eb",time:"4/4",bpm:78,
+   tip:"Powerful and declarative. Play with weight on beat 1 of each chord. The bridge escalates — let the dynamics grow.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"Eb",lyric:"You unravel me"},
+       {name:"Bb",lyric:"with a melody"},
+       {name:"Cm",lyric:"You surround me"},
+       {name:"Ab",lyric:"with a song"},
+       {name:"Eb",lyric:"of deliverance"},
+       {name:"Bb",lyric:"from my enemies"},
+       {name:"Cm",lyric:"till all my fears"},
+       {name:"Ab",lyric:"are gone"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"Eb",lyric:"I'm no longer a slave to fear"},
+       {name:"Bb",lyric:""},
+       {name:"Cm",lyric:"I am a child of God"},
+       {name:"Ab",lyric:""},
+       {name:"Eb",lyric:"I'm no longer a slave to fear"},
+       {name:"Bb",lyric:""},
+       {name:"Ab",lyric:"I am a child of God"},
+       {name:"Ab",lyric:""},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"Ab",lyric:"You split the sea"},
+       {name:"Eb",lyric:"so I could walk right through it"},
+       {name:"Bb",lyric:"my fears were drowned"},
+       {name:"Cm",lyric:"in perfect love"},
+       {name:"Ab",lyric:"You rescued me"},
+       {name:"Eb",lyric:"so I could face tomorrow"},
+       {name:"Bb",lyric:"I am a child"},
+       {name:"Bb",lyric:"of God"},
+     ]},
+   ]},
+  {title:"Here As In Heaven",artist:"Elevation Worship",badge:"badge-elevation",badgeLabel:"Elevation",
+   key:"G",time:"4/4",bpm:76,
+   tip:"Let the intro breathe. Drop to just LH root notes under sparse RH on the bridge for maximum impact.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"G",lyric:"The atmosphere is changing"},
+       {name:"Em",lyric:"now for the Spirit of the Lord"},
+       {name:"C",lyric:"is here"},
+       {name:"D",lyric:""},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"G",lyric:"Heaven is here"},
+       {name:"D",lyric:"Spirit of God"},
+       {name:"Em",lyric:"fall fresh on me"},
+       {name:"C",lyric:""},
+       {name:"G",lyric:"Heaven is here"},
+       {name:"D",lyric:"overwhelm"},
+       {name:"Em",lyric:"every longing heart"},
+       {name:"C",lyric:""},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"Em",lyric:"Spirit of God fall fresh on me"},
+       {name:"C",lyric:""},
+       {name:"G",lyric:"Spirit of God fall fresh on me"},
+       {name:"D",lyric:""},
+       {name:"Em",lyric:""},
+       {name:"C",lyric:""},
+       {name:"G",lyric:""},
+       {name:"D",lyric:""},
+     ]},
+   ]},
+  {title:"King of My Heart",artist:"John & Sarah McMillan / Bethel",badge:"badge-bethel",badgeLabel:"Bethel",
+   key:"D",time:"4/4",bpm:74,
+   tip:"The verse is intimate. The 'You are good' bridge is the worship peak. Build the LH from root notes to fuller octaves.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"D",lyric:"Let the King of my heart"},
+       {name:"A",lyric:"be the mountain where I run"},
+       {name:"Bm",lyric:"the fountain I drink from"},
+       {name:"G",lyric:"Oh He is my song"},
+       {name:"D",lyric:"Let the King of my heart"},
+       {name:"A",lyric:"be the shadow where I hide"},
+       {name:"Bm",lyric:"the ransom for my life"},
+       {name:"G",lyric:"Oh He is my song"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"G",lyric:"You are good good"},
+       {name:"D",lyric:"oh oh"},
+       {name:"A",lyric:"You are good good"},
+       {name:"Bm",lyric:"oh oh"},
+       {name:"G",lyric:"You are good good"},
+       {name:"D",lyric:"oh oh"},
+       {name:"A",lyric:"You are good good"},
+       {name:"A",lyric:"oh oh"},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"Bm",lyric:"And I will sing in the dark"},
+       {name:"G",lyric:"and I will trust Your heart"},
+       {name:"D",lyric:""},
+       {name:"A",lyric:""},
+       {name:"Bm",lyric:"And I will sing in the dark"},
+       {name:"G",lyric:"and I will trust Your heart"},
+       {name:"D",lyric:""},
+       {name:"A",lyric:""},
+     ]},
+   ]},
+
+  // ── Hillsong ──────────────────────────────────────────────────────────────
+  {title:"What a Beautiful Name",artist:"Hillsong Worship",badge:"badge-hillsong",badgeLabel:"Hillsong",
+   key:"D",time:"4/4",bpm:68,
+   tip:"Start very sparse on the verse. The chorus swells beautifully. Sus2 chords give it an open, airy feel.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"D",lyric:"You were the Word"},
+       {name:"Dsus2",lyric:"at the beginning"},
+       {name:"D",lyric:"One with God"},
+       {name:"Dsus2",lyric:"the Lord Most High"},
+       {name:"G",lyric:"Your hidden glory"},
+       {name:"Gsus2",lyric:"in creation"},
+       {name:"A",lyric:"Now revealed in You"},
+       {name:"A",lyric:"our Christ"},
+     ]},
+     {label:"Pre-Chorus",chords:[
+       {name:"Bm",lyric:"How great the chasm"},
+       {name:"G",lyric:"that lay between us"},
+       {name:"D",lyric:"how high the mountain"},
+       {name:"A",lyric:"I could not climb"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"D",lyric:"What a beautiful Name it is"},
+       {name:"A",lyric:"what a beautiful Name it is"},
+       {name:"Bm",lyric:"the Name of Jesus Christ"},
+       {name:"G",lyric:"my King"},
+       {name:"D",lyric:"What a beautiful Name it is"},
+       {name:"A",lyric:"nothing compares to this"},
+       {name:"G",lyric:"what a beautiful Name it is"},
+       {name:"G",lyric:"the Name of Jesus"},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"G",lyric:"Death could not hold You"},
+       {name:"D",lyric:"the veil tore before You"},
+       {name:"A",lyric:"You silenced the boast"},
+       {name:"Bm",lyric:"of sin and grave"},
+       {name:"G",lyric:"The heavens are roaring"},
+       {name:"D",lyric:"the praise of Your glory"},
+       {name:"A",lyric:"for You are raised"},
+       {name:"A",lyric:"to life again"},
+     ]},
+   ]},
+  {title:"Oceans (Where Feet May Fail)",artist:"Hillsong United",badge:"badge-hillsong",badgeLabel:"Hillsong United",
+   key:"D",time:"4/4",bpm:60,
+   tip:"The opening is a flowing arpeggio. LH plays root on beat 1, fifth on beat 3. Bridge is the emotional peak.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"D",lyric:"You call me out upon the waters"},
+       {name:"D",lyric:"the great unknown where feet may fail"},
+       {name:"A",lyric:"and there I find You in the mystery"},
+       {name:"A",lyric:"in oceans deep my faith will stand"},
+       {name:"Bm",lyric:""},
+       {name:"Bm",lyric:""},
+       {name:"G",lyric:""},
+       {name:"G",lyric:""},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"Bm",lyric:"And I will call upon Your Name"},
+       {name:"G",lyric:"and keep my eyes above the waves"},
+       {name:"D",lyric:"when oceans rise my soul will rest"},
+       {name:"A",lyric:"in Your embrace"},
+       {name:"Bm",lyric:"for I am Yours"},
+       {name:"G",lyric:"and You are mine"},
+       {name:"D",lyric:""},
+       {name:"A",lyric:""},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"Bm",lyric:"Spirit lead me where my trust"},
+       {name:"Bm",lyric:"is without borders"},
+       {name:"G",lyric:"let me walk upon the waters"},
+       {name:"G",lyric:"wherever You would call me"},
+       {name:"D",lyric:"Take me deeper than my feet"},
+       {name:"D",lyric:"could ever wander"},
+       {name:"A",lyric:"and my faith will be made stronger"},
+       {name:"A",lyric:"in the presence of my Savior"},
+     ]},
+   ]},
+  {title:"Cornerstone",artist:"Hillsong Worship",badge:"badge-hillsong",badgeLabel:"Hillsong",
+   key:"G",time:"4/4",bpm:70,
+   tip:"Open and spacious. Let the chords ring with pedal. The Em in the chorus is the emotional peak.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"G",lyric:"My hope is built"},
+       {name:"G",lyric:"on nothing less"},
+       {name:"D",lyric:"than Jesus' blood"},
+       {name:"D",lyric:"and righteousness"},
+       {name:"Em",lyric:"I dare not trust"},
+       {name:"Em",lyric:"the sweetest frame"},
+       {name:"C",lyric:"but wholly trust"},
+       {name:"C",lyric:"in Jesus' Name"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"G",lyric:"Christ alone Cornerstone"},
+       {name:"D",lyric:"weak made strong"},
+       {name:"Em",lyric:"in the Savior's love"},
+       {name:"C",lyric:"through the storm"},
+       {name:"G",lyric:"He is Lord"},
+       {name:"D",lyric:"Lord of all"},
+       {name:"Em",lyric:""},
+       {name:"C",lyric:""},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"Em",lyric:"When darkness seems to hide His face"},
+       {name:"C",lyric:"I rest on His unchanging grace"},
+       {name:"G",lyric:"in every high and stormy gale"},
+       {name:"D",lyric:"my anchor holds within the veil"},
+       {name:"Em",lyric:""},
+       {name:"C",lyric:""},
+       {name:"G",lyric:""},
+       {name:"D",lyric:""},
+     ]},
+   ]},
+  {title:"Shout to the Lord",artist:"Darlene Zschech / Hillsong",badge:"badge-hillsong",badgeLabel:"Hillsong",
+   key:"Bb",time:"4/4",bpm:76,
+   tip:"Classic hymn-like feel. Give each chord its full space. A timeless worship anthem.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"Bb",lyric:"My Jesus my Savior"},
+       {name:"F",lyric:"Lord there is none like You"},
+       {name:"Gm",lyric:"all of my days"},
+       {name:"Eb",lyric:"I want to praise"},
+       {name:"Bb",lyric:"the wonders of Your"},
+       {name:"F",lyric:"mighty love"},
+       {name:"Eb",lyric:""},
+       {name:"F",lyric:""},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"Bb",lyric:"Shout to the Lord"},
+       {name:"F",lyric:"all the earth let us sing"},
+       {name:"Gm",lyric:"power and majesty"},
+       {name:"Eb",lyric:"praise to the King"},
+       {name:"Bb",lyric:"mountains bow down"},
+       {name:"F",lyric:"and the seas will roar"},
+       {name:"Eb",lyric:"at the sound of Your Name"},
+       {name:"Bb",lyric:""},
+     ]},
+   ]},
+  {title:"Man of Sorrows",artist:"Hillsong Worship",badge:"badge-hillsong",badgeLabel:"Hillsong",
+   key:"A",time:"4/4",bpm:66,
+   tip:"Deep and reverent. Keep dynamics restrained. Emotional weight comes from how you play it.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"A",lyric:"Man of sorrows Lamb of God"},
+       {name:"A",lyric:"by His own betrayed"},
+       {name:"D",lyric:"The sin of man and wrath of God"},
+       {name:"D",lyric:"has been on Jesus laid"},
+       {name:"Bm",lyric:""},
+       {name:"Bm",lyric:""},
+       {name:"E",lyric:""},
+       {name:"E",lyric:""},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"A",lyric:"Praise the Lord praise the Lord"},
+       {name:"E",lyric:"let the earth hear His voice"},
+       {name:"D",lyric:"Praise the Lord praise the Lord"},
+       {name:"A",lyric:"let the people rejoice"},
+       {name:"A",lyric:"O come to the Father"},
+       {name:"E",lyric:"through Jesus the Son"},
+       {name:"D",lyric:"and give Him the glory"},
+       {name:"E",lyric:"great things He hath done"},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"D",lyric:"See the stone is rolled away"},
+       {name:"A",lyric:"behold the empty tomb"},
+       {name:"E",lyric:"Hallelujah God be praised"},
+       {name:"F#m",lyric:"He's risen from the grave"},
+       {name:"D",lyric:""},
+       {name:"A",lyric:""},
+       {name:"E",lyric:""},
+       {name:"E",lyric:""},
+     ]},
+   ]},
+  {title:"Holy Forever",artist:"Chris Tomlin / Bethel Music",badge:"badge-bethel",badgeLabel:"Bethel / Chris Tomlin",
+   key:"A",time:"4/4",bpm:70,
+   tip:"Reverent and unhurried. Play gently with space. The bridge 'Who was and is and is to come' is the worshipful peak.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"A",lyric:"A thousand generations"},
+       {name:"E",lyric:"falling down in worship"},
+       {name:"F#m",lyric:"to sing the song of ages"},
+       {name:"D",lyric:"to the Lamb"},
+       {name:"A",lyric:"And all who've gone before us"},
+       {name:"E",lyric:"and all who will believe"},
+       {name:"F#m",lyric:"will sing the song of ages"},
+       {name:"D",lyric:"to the Lamb"},
+     ]},
+     {label:"Pre-Chorus",chords:[
+       {name:"F#m",lyric:"Your name is the highest"},
+       {name:"D",lyric:"Your name is the greatest"},
+       {name:"A",lyric:"Your name stands above them all"},
+       {name:"E",lyric:""},
+       {name:"F#m",lyric:"All thrones and dominions"},
+       {name:"D",lyric:"all power and positions"},
+       {name:"E",lyric:"have come to serve the Lord Most High"},
+       {name:"E",lyric:""},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"A",lyric:"Holy forever a God who was"},
+       {name:"E",lyric:"and is and is to come"},
+       {name:"F#m",lyric:"Worthy forever"},
+       {name:"D",lyric:"standing ovation"},
+       {name:"A",lyric:"all of creation bows down"},
+       {name:"E",lyric:"to honor You now"},
+       {name:"D",lyric:"Holy forever"},
+       {name:"D",lyric:""},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"F#m",lyric:"Who was and is"},
+       {name:"D",lyric:"and is to come"},
+       {name:"A",lyric:"Who was and is"},
+       {name:"E",lyric:"and is to come"},
+       {name:"F#m",lyric:"Who was and is"},
+       {name:"D",lyric:"and is to come"},
+       {name:"A",lyric:""},
+       {name:"E",lyric:""},
+     ]},
+   ]},
+
+  // ── Other popular worship ─────────────────────────────────────────────────
+  {title:"10,000 Reasons (Bless the Lord)",artist:"Matt Redman",badge:"badge-other",badgeLabel:"Matt Redman",
+   key:"G",time:"3/4",bpm:74,
+   tip:"Waltz feel (3/4 time). Count 1-2-3 per chord. Keep LH gentle — root on beat 1, rest on 2 and 3.",
+   sections:[
+     {label:"Chorus",chords:[
+       {name:"G",lyric:"Bless the Lord O my soul"},
+       {name:"D",lyric:"O my soul"},
+       {name:"Em",lyric:"worship His holy Name"},
+       {name:"C",lyric:""},
+       {name:"G",lyric:"Sing like never before"},
+       {name:"D",lyric:"O my soul"},
+       {name:"C",lyric:"I'll worship Your holy Name"},
+       {name:"C",lyric:""},
+     ]},
+     {label:"Verse",chords:[
+       {name:"G",lyric:"The sun comes up it's a new day dawning"},
+       {name:"D",lyric:"it's time to sing Your song again"},
+       {name:"Em",lyric:"whatever may pass and whatever lies before me"},
+       {name:"C",lyric:"let me be singing when the evening comes"},
+       {name:"G",lyric:""},
+       {name:"D",lyric:""},
+       {name:"C",lyric:""},
+       {name:"G",lyric:""},
+     ]},
+   ]},
+  {title:"How Great Is Our God",artist:"Chris Tomlin",badge:"badge-other",badgeLabel:"Chris Tomlin",
+   key:"G",time:"4/4",bpm:74,
+   tip:"Majestic and open. 'Age to age He stands' is the big chorus moment — play it with full confidence.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"G",lyric:"The splendor of a King"},
+       {name:"Em",lyric:"clothed in majesty"},
+       {name:"C",lyric:"let all the earth rejoice"},
+       {name:"G",lyric:"all the earth rejoice"},
+       {name:"G",lyric:"He wraps Himself in light"},
+       {name:"Em",lyric:"and darkness tries to hide"},
+       {name:"C",lyric:"trembles at His voice"},
+       {name:"G",lyric:"trembles at His voice"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"G",lyric:"How great is our God"},
+       {name:"C",lyric:"sing with me"},
+       {name:"Em",lyric:"how great is our God"},
+       {name:"D",lyric:"and all will see"},
+       {name:"G",lyric:"how great how great"},
+       {name:"C",lyric:"is our God"},
+       {name:"D",lyric:""},
+       {name:"G",lyric:""},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"Em",lyric:"Name above all names"},
+       {name:"C",lyric:"worthy of all praise"},
+       {name:"G",lyric:"my heart will sing"},
+       {name:"D",lyric:"how great is our God"},
+       {name:"Em",lyric:""},
+       {name:"C",lyric:""},
+       {name:"G",lyric:""},
+       {name:"D",lyric:""},
+     ]},
+   ]},
+  {title:"Blessed Be Your Name",artist:"Matt Redman",badge:"badge-other",badgeLabel:"Matt Redman",
+   key:"A",time:"4/4",bpm:138,
+   tip:"Upbeat and joyful. The bridge 'You give and take away' is a powerful moment of honesty in worship.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"A",lyric:"Blessed be Your Name"},
+       {name:"E",lyric:"in the land that is plentiful"},
+       {name:"F#m",lyric:"where Your streams of abundance flow"},
+       {name:"D",lyric:"blessed be Your Name"},
+       {name:"A",lyric:""},
+       {name:"E",lyric:""},
+       {name:"D",lyric:""},
+       {name:"D",lyric:""},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"A",lyric:"Blessed be the Name"},
+       {name:"E",lyric:"blessed be the Name"},
+       {name:"F#m",lyric:"blessed be the Name"},
+       {name:"D",lyric:"of the Lord"},
+       {name:"A",lyric:"Blessed be the Name"},
+       {name:"E",lyric:"blessed be the Name"},
+       {name:"D",lyric:"blessed be the Name of the Lord"},
+       {name:"A",lyric:""},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"F#m",lyric:"You give and take away"},
+       {name:"E",lyric:"You give and take away"},
+       {name:"D",lyric:"my heart will choose to say"},
+       {name:"A",lyric:"Lord blessed be Your Name"},
+       {name:"F#m",lyric:""},
+       {name:"E",lyric:""},
+       {name:"D",lyric:""},
+       {name:"D",lyric:""},
+     ]},
+   ]},
+  {title:"Build My Life",artist:"Housefires / Pat Barrett",badge:"badge-other",badgeLabel:"Housefires",
+   key:"E",time:"4/4",bpm:70,
+   tip:"Very simple and intimate. Just E, B, C#m, A throughout. Great beginner worship song.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"E",lyric:"Worthy of every song we could ever sing"},
+       {name:"B",lyric:"worthy of all the praise we could ever bring"},
+       {name:"C#m",lyric:"worthy of every breath we could ever breathe"},
+       {name:"A",lyric:"we live for You"},
+       {name:"E",lyric:""},
+       {name:"B",lyric:""},
+       {name:"C#m",lyric:""},
+       {name:"A",lyric:""},
+     ]},
+     {label:"Pre-Chorus",chords:[
+       {name:"C#m",lyric:"I will build my life"},
+       {name:"B",lyric:"upon Your love"},
+       {name:"A",lyric:"it is a firm foundation"},
+       {name:"A",lyric:""},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"E",lyric:"I will put my trust in You alone"},
+       {name:"B",lyric:"and I will not be shaken"},
+       {name:"C#m",lyric:"I will build my life"},
+       {name:"A",lyric:"upon Your love"},
+       {name:"E",lyric:"it is a firm foundation"},
+       {name:"B",lyric:"I will put my trust in You alone"},
+       {name:"A",lyric:"and I will not be shaken"},
+       {name:"A",lyric:""},
+     ]},
+   ]},
+  {title:"Great Are You Lord",artist:"All Sons & Daughters",badge:"badge-other",badgeLabel:"All Sons & Daughters",
+   key:"G",time:"4/4",bpm:68,
+   tip:"Slow and meditative. Use long ringing chords with plenty of sustain pedal.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"C",lyric:"You give life"},
+       {name:"G",lyric:"You are love"},
+       {name:"D",lyric:"You bring light"},
+       {name:"Em",lyric:"to the darkness"},
+       {name:"C",lyric:"You give hope"},
+       {name:"G",lyric:"You restore"},
+       {name:"D",lyric:"every heart"},
+       {name:"D",lyric:"that is broken"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"G",lyric:"Great are You Lord"},
+       {name:"C",lyric:"it's Your breath in our lungs"},
+       {name:"G",lyric:"so we pour out our praise"},
+       {name:"D",lyric:"we pour out our praise"},
+       {name:"G",lyric:"Great are You Lord"},
+       {name:"C",lyric:""},
+       {name:"D",lyric:""},
+       {name:"G",lyric:""},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"Em",lyric:"And all the earth will shout Your praise"},
+       {name:"C",lyric:"our hearts will cry these bones will sing"},
+       {name:"G",lyric:"great are You Lord"},
+       {name:"D",lyric:""},
+       {name:"Em",lyric:""},
+       {name:"C",lyric:""},
+       {name:"G",lyric:""},
+       {name:"D",lyric:""},
+     ]},
+   ]},
+
+  // ── Elevation Worship ─────────────────────────────────────────────────────
+  {title:"O Come to the Altar",artist:"Elevation Worship",badge:"badge-elevation",badgeLabel:"Elevation",
+   key:"Ab",time:"4/4",bpm:68,
+   tip:"Intimate and altar-call in feel. Keep it tender. The chorus lands with full conviction — 'Jesus has paid it all'.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"Ab",lyric:"Are you hurting and broken within"},
+       {name:"Eb",lyric:"overwhelmed by the weight of your sin"},
+       {name:"Fm",lyric:"Jesus is calling"},
+       {name:"Db",lyric:""},
+       {name:"Ab",lyric:"Have you come to the end of yourself"},
+       {name:"Eb",lyric:"do you thirst for a drink from the well"},
+       {name:"Fm",lyric:"Jesus is calling"},
+       {name:"Db",lyric:""},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"Db",lyric:"O come to the altar"},
+       {name:"Ab",lyric:"the Father's arms are open wide"},
+       {name:"Eb",lyric:"forgiveness was bought with"},
+       {name:"Fm",lyric:"the precious blood of Jesus Christ"},
+       {name:"Db",lyric:""},
+       {name:"Ab",lyric:""},
+       {name:"Eb",lyric:""},
+       {name:"Fm",lyric:""},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"Ab",lyric:"Bear your cross as you wait for the crown"},
+       {name:"Eb",lyric:"tell the world of the treasure you've found"},
+       {name:"Fm",lyric:""},
+       {name:"Db",lyric:""},
+       {name:"Ab",lyric:"Jesus has paid it all"},
+       {name:"Eb",lyric:""},
+       {name:"Fm",lyric:""},
+       {name:"Db",lyric:""},
+     ]},
+   ]},
+  {title:"Do It Again",artist:"Elevation Worship",badge:"badge-elevation",badgeLabel:"Elevation",
+   key:"G",time:"4/4",bpm:72,
+   tip:"Steady and faith-filled. The E minor adds weight to the declaration. Build to the bridge — 'Your promise still stands'.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"G",lyric:"Walking around these walls"},
+       {name:"Em",lyric:"I thought by now they'd fall"},
+       {name:"C",lyric:"but You have never failed me yet"},
+       {name:"D",lyric:""},
+       {name:"G",lyric:"Waiting for change to come"},
+       {name:"Em",lyric:"knowing the battle's won"},
+       {name:"C",lyric:"for You have never failed me yet"},
+       {name:"D",lyric:""},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"G",lyric:"Your promise still stands"},
+       {name:"D",lyric:"great is Your faithfulness"},
+       {name:"Em",lyric:"faithfulness"},
+       {name:"C",lyric:"I'm still in Your hands"},
+       {name:"G",lyric:"this is my confidence"},
+       {name:"D",lyric:"You've never failed me yet"},
+       {name:"Em",lyric:""},
+       {name:"C",lyric:""},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"G",lyric:"I've seen You move"},
+       {name:"Em",lyric:"come move the mountains"},
+       {name:"C",lyric:"and I believe I'll see You do it again"},
+       {name:"D",lyric:""},
+       {name:"G",lyric:"You made a way"},
+       {name:"Em",lyric:"where there was no way"},
+       {name:"C",lyric:"and I believe I'll see You do it again"},
+       {name:"D",lyric:""},
+     ]},
+   ]},
+  {title:"Graves Into Gardens",artist:"Elevation Worship",badge:"badge-elevation",badgeLabel:"Elevation",
+   key:"E",time:"4/4",bpm:76,
+   tip:"Triumphant and declarative. The E→B→C#m→A loop is simple but massive. Let the bridge breathe before the final chorus.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"E",lyric:"I searched the world but it couldn't fill me"},
+       {name:"B",lyric:"man's empty praise and treasures that fade"},
+       {name:"C#m",lyric:"are never enough"},
+       {name:"A",lyric:""},
+       {name:"E",lyric:"then You came along and put me back together"},
+       {name:"B",lyric:"and every desire is now satisfied"},
+       {name:"C#m",lyric:"here in Your love"},
+       {name:"A",lyric:""},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"E",lyric:"Oh there's nothing better than You"},
+       {name:"B",lyric:"there's nothing better than You"},
+       {name:"C#m",lyric:"Lord there's nothing"},
+       {name:"A",lyric:"nothing is better than You"},
+       {name:"E",lyric:""},
+       {name:"B",lyric:""},
+       {name:"C#m",lyric:""},
+       {name:"A",lyric:""},
+     ]},
+     {label:"Bridge",chords:[
+       {name:"E",lyric:"You turn mourning to dancing"},
+       {name:"B",lyric:"You give beauty for ashes"},
+       {name:"C#m",lyric:"You turn shame into glory"},
+       {name:"A",lyric:"You're the only one who can"},
+       {name:"E",lyric:"You turn graves into gardens"},
+       {name:"B",lyric:"You turn bones into armies"},
+       {name:"C#m",lyric:"You turn seas into highways"},
+       {name:"A",lyric:"You're the only one who can"},
+     ]},
+   ]},
+
+  // ── Classic Hymns ─────────────────────────────────────────────────────────
+  {title:"Amazing Grace",artist:"John Newton (Traditional)",badge:"badge-other",badgeLabel:"Hymn",
+   key:"G",time:"3/4",bpm:72,
+   tip:"Gentle and dignified. 3/4 waltz feel — root on beat 1 only in the LH. Each phrase should breathe naturally.",
+   sections:[
+     {label:"Verse 1",chords:[
+       {name:"G",lyric:"Amazing grace how sweet the sound"},
+       {name:"G",lyric:"that saved a wretch like me"},
+       {name:"C",lyric:"I once was lost"},
+       {name:"G",lyric:"but now am found"},
+       {name:"Em",lyric:"was blind"},
+       {name:"A",lyric:"but now"},
+       {name:"D",lyric:"I see"},
+       {name:"D",lyric:""},
+     ]},
+     {label:"Verse 2",chords:[
+       {name:"G",lyric:"'Twas grace that taught my heart to fear"},
+       {name:"G",lyric:"and grace my fears relieved"},
+       {name:"C",lyric:"how precious did"},
+       {name:"G",lyric:"that grace appear"},
+       {name:"Em",lyric:"the hour"},
+       {name:"A",lyric:"I first"},
+       {name:"D",lyric:"believed"},
+       {name:"D",lyric:""},
+     ]},
+     {label:"Final Verse",chords:[
+       {name:"G",lyric:"When we've been there ten thousand years"},
+       {name:"G",lyric:"bright shining as the sun"},
+       {name:"C",lyric:"we've no less days"},
+       {name:"G",lyric:"to sing God's praise"},
+       {name:"Em",lyric:"than when"},
+       {name:"A",lyric:"we first"},
+       {name:"D",lyric:"begun"},
+       {name:"G",lyric:""},
+     ]},
+   ]},
+  {title:"How Great Thou Art",artist:"Carl Boberg (Traditional)",badge:"badge-other",badgeLabel:"Hymn",
+   key:"G",time:"4/4",bpm:70,
+   tip:"Majestic and grand. Play the verses with restraint to make the chorus swell feel enormous.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"G",lyric:"O Lord my God when I in awesome wonder"},
+       {name:"G",lyric:"consider all the worlds Thy hands have made"},
+       {name:"C",lyric:"I see the stars I hear the rolling thunder"},
+       {name:"G",lyric:"Thy power throughout the universe displayed"},
+       {name:"G",lyric:""},
+       {name:"D",lyric:""},
+       {name:"G",lyric:""},
+       {name:"G",lyric:""},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"G",lyric:"Then sings my soul my Savior God to Thee"},
+       {name:"C",lyric:"how great Thou art how great Thou art"},
+       {name:"G",lyric:"then sings my soul"},
+       {name:"D",lyric:"my Savior God to Thee"},
+       {name:"G",lyric:"how great Thou art"},
+       {name:"C",lyric:"how great Thou art"},
+       {name:"G",lyric:""},
+       {name:"D",lyric:""},
+     ]},
+   ]},
+  {title:"Great Is Thy Faithfulness",artist:"Thomas Chisholm (Traditional)",badge:"badge-other",badgeLabel:"Hymn",
+   key:"Bb",time:"3/4",bpm:68,
+   tip:"Steady and confident. 3/4 time — root on beat 1. Let the final chorus build to a full, joyful conclusion.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"Bb",lyric:"Great is Thy faithfulness O God my Father"},
+       {name:"Eb",lyric:"there is no shadow of turning with Thee"},
+       {name:"Bb",lyric:"Thou changest not Thy compassions they fail not"},
+       {name:"F",lyric:"as Thou hast been Thou forever wilt be"},
+       {name:"Bb",lyric:""},
+       {name:"Eb",lyric:""},
+       {name:"Bb",lyric:""},
+       {name:"F",lyric:""},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"Bb",lyric:"Great is Thy faithfulness"},
+       {name:"Eb",lyric:"great is Thy faithfulness"},
+       {name:"Bb",lyric:"morning by morning"},
+       {name:"F",lyric:"new mercies I see"},
+       {name:"Bb",lyric:"all I have needed"},
+       {name:"Eb",lyric:"Thy hand hath provided"},
+       {name:"Bb",lyric:"great is Thy faithfulness"},
+       {name:"Bb",lyric:"Lord unto me"},
+     ]},
+   ]},
+  // ── 約書亞樂團 ────────────────────────────────────────────────────────────
+  {title:"在呼召我之處",artist:"約書亞樂團",badge:"badge-other",badgeLabel:"約書亞樂團",
+   key:"G",time:"4/4",bpm:68,tip:"Tender and surrendered. Keep LH minimal, root notes on beat 1. Let the melody breathe.",
+   sections:[
+     {label:"Verse",chords:[{name:"G",lyric:"在呼召我之處"},{name:"D",lyric:"我願意前往"},{name:"Em",lyric:"在祢帶領的路上"},{name:"C",lyric:"我願意順服"}]},
+     {label:"Chorus",chords:[{name:"G",lyric:"主啊我跟隨祢"},{name:"D",lyric:"無論何時何地"},{name:"Em",lyric:"我願意捨去自己"},{name:"C",lyric:"背起十字架跟隨祢"}]},
+   ]},
+  {title:"無價之寶",artist:"約書亞樂團",badge:"badge-other",badgeLabel:"約書亞樂團",
+   key:"D",time:"4/4",bpm:72,tip:"Joyful and celebratory. Drive the chorus with confidence. Strong LH octaves on downbeats.",
+   sections:[
+     {label:"Verse",chords:[{name:"D",lyric:"我找到了無價之寶"},{name:"A",lyric:"那就是主耶穌"},{name:"Bm",lyric:"祂是我生命的喜樂"},{name:"G",lyric:"是我最大的滿足"}]},
+     {label:"Chorus",chords:[{name:"D",lyric:"無價之寶 主耶穌"},{name:"A",lyric:"我心所愛 唯有祢"},{name:"Bm",lyric:"世界所有都比不上"},{name:"G",lyric:"認識祢的恩典"}]},
+   ]},
+  {title:"奇妙的愛",artist:"約書亞樂團",badge:"badge-other",badgeLabel:"約書亞樂團",
+   key:"G",time:"4/4",bpm:70,tip:"Worshipful and warm. Focus on smooth chord transitions and let the melody soar.",
+   sections:[
+     {label:"Verse",chords:[{name:"G",lyric:"奇妙的愛 何等奇妙"},{name:"Em",lyric:"使我這罪人得救"},{name:"C",lyric:"主耶穌基督降世為人"},{name:"D",lyric:"為我受死在十架上"}]},
+     {label:"Chorus",chords:[{name:"G",lyric:"奇妙奇妙 真奇妙"},{name:"Em",lyric:"主耶穌愛我"},{name:"C",lyric:"奇妙奇妙 真奇妙"},{name:"D",lyric:"主耶穌愛我"}]},
+   ]},
+  {title:"主祢是我們的太陽",artist:"約書亞樂團",badge:"badge-other",badgeLabel:"約書亞樂團",
+   key:"A",time:"4/4",bpm:74,tip:"Bright and uplifting. Invest in dynamics to make the chorus feel like sunrise.",
+   sections:[
+     {label:"Verse",chords:[{name:"A",lyric:"主祢是我們的太陽"},{name:"E",lyric:"照亮我們的路"},{name:"F#m",lyric:"主祢是我們的力量"},{name:"D",lyric:"使我們剛強"}]},
+     {label:"Chorus",chords:[{name:"A",lyric:"主祢是我們的太陽"},{name:"E",lyric:"我們歡呼讚美"},{name:"F#m",lyric:"祢的榮耀充滿大地"},{name:"D",lyric:"萬民都要敬拜祢"}]},
+   ]},
+  {title:"我要愛慕祢",artist:"約書亞樂團",badge:"badge-other",badgeLabel:"約書亞樂團",
+   key:"G",time:"4/4",bpm:66,tip:"Intimate and devotional. Simple and heartfelt. LH whole notes while RH plays a gentle melody.",
+   sections:[
+     {label:"Verse",chords:[{name:"G",lyric:"我要愛慕祢"},{name:"D",lyric:"我要尋求祢"},{name:"Em",lyric:"我要把我的心"},{name:"C",lyric:"完全給祢"}]},
+     {label:"Chorus",chords:[{name:"G",lyric:"我愛祢 我愛祢"},{name:"D",lyric:"我的神 我的主"},{name:"Em",lyric:"我要一生一世"},{name:"C",lyric:"愛慕祢"}]},
+   ]},
+  {title:"與祢更靠近",artist:"約書亞樂團",badge:"badge-other",badgeLabel:"約書亞樂團",
+   key:"E",time:"4/4",bpm:68,tip:"A longing worship song. Let each chord ring fully.",
+   sections:[
+     {label:"Verse",chords:[{name:"E",lyric:"我渴望與祢更靠近"},{name:"B",lyric:"在祢面前俯伏"},{name:"C#m",lyric:"我要尋求祢的面"},{name:"A",lyric:"直到永遠"}]},
+     {label:"Chorus",chords:[{name:"E",lyric:"更靠近祢 更靠近祢"},{name:"B",lyric:"我要靠近祢"},{name:"C#m",lyric:"更靠近祢 更靠近祢"},{name:"A",lyric:"主我愛祢"}]},
+   ]},
+  {title:"我安然居住",artist:"約書亞樂團",badge:"badge-other",badgeLabel:"約書亞樂團",
+   key:"D",time:"4/4",bpm:64,tip:"Still and peaceful. Based on Psalm 4:8. Very slow and meditative. Perfect for prayer.",
+   sections:[
+     {label:"Verse",chords:[{name:"D",lyric:"我安然居住"},{name:"A",lyric:"我安然躺臥"},{name:"Bm",lyric:"因為主啊 唯獨祢"},{name:"G",lyric:"使我安然居住"}]},
+     {label:"Chorus",chords:[{name:"G",lyric:"在祢翅膀的蔭下"},{name:"D",lyric:"我得安息"},{name:"A",lyric:"在祢慈愛的懷抱中"},{name:"Bm",lyric:"我得平安"}]},
+   ]},
+  {title:"求充滿這地",artist:"約書亞樂團",badge:"badge-other",badgeLabel:"約書亞樂團",
+   key:"G",time:"4/4",bpm:76,tip:"Powerful and declarative. Build the dynamics throughout. The bridge is the peak.",
+   sections:[
+     {label:"Verse",chords:[{name:"G",lyric:"求祢充滿這地"},{name:"Em",lyric:"求祢充滿這地"},{name:"C",lyric:"用祢的榮耀"},{name:"D",lyric:"充滿這地"}]},
+     {label:"Chorus",chords:[{name:"G",lyric:"聖靈充滿 充滿這地"},{name:"Em",lyric:"榮耀充滿 充滿這地"},{name:"C",lyric:"祢的同在 充滿這地"},{name:"D",lyric:"充滿這地"}]},
+     {label:"Bridge",chords:[{name:"Em",lyric:"主啊求祢充滿"},{name:"C",lyric:"充滿這地"},{name:"G",lyric:""},{name:"D",lyric:""}]},
+   ]},
+  {title:"聖靈請祢來",artist:"約書亞樂團 (orig. Robert & Lea Sutanto)",badge:"badge-other",badgeLabel:"約書亞樂團",
+   key:"G",time:"4/4",bpm:68,tip:"An invitation to the Holy Spirit. Keep the piano sparse and expectant.",
+   sections:[
+     {label:"Verse",chords:[{name:"G",lyric:"聖靈請祢來"},{name:"D",lyric:"充滿我心"},{name:"Em",lyric:"帶走我所有的憂傷"},{name:"C",lyric:"用祢的愛"}]},
+     {label:"Chorus",chords:[{name:"G",lyric:"聖靈請祢來"},{name:"Em",lyric:"聖靈請祢來"},{name:"C",lyric:"充滿這一切"},{name:"D",lyric:"聖靈請祢來"}]},
+   ]},
+
+  // ── 讚美之泉 ──────────────────────────────────────────────────────────────
+  {title:"能不能",artist:"讚美之泉",badge:"badge-other",badgeLabel:"讚美之泉",
+   key:"G",time:"4/4",bpm:66,tip:"Deeply emotional and searching. One of the most beloved Chinese worship songs. Play slowly and with great tenderness.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"G",lyric:"能不能讓我 就這樣靠在祢懷裡"},
+       {name:"D",lyric:"什麼都不想 什麼都不要說"},
+       {name:"Em",lyric:"能不能讓我 就這樣靜靜的哭泣"},
+       {name:"C",lyric:"告訴祢心中所有的委屈"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"C",lyric:"祢是我最深的安慰"},
+       {name:"G",lyric:"祢是我心中的平靜"},
+       {name:"D",lyric:"當我軟弱祢是我的力量"},
+       {name:"Em",lyric:"當我跌倒祢扶持我"},
+       {name:"C",lyric:"祢了解我所有的感受"},
+       {name:"G",lyric:"祢看見我所有的眼淚"},
+       {name:"D",lyric:"在祢懷裡我得著安息"},
+       {name:"C",lyric:"謝謝祢愛我"},
+     ]},
+   ]},
+  {title:"傾倒",artist:"讚美之泉",badge:"badge-other",badgeLabel:"讚美之泉",
+   key:"D",time:"4/4",bpm:72,tip:"An offering of worship poured out completely. Build intensity toward the bridge.",
+   sections:[
+     {label:"Verse",chords:[{name:"D",lyric:"我要將我一切傾倒在祢面前"},{name:"A",lyric:"我要將我一切獻上給祢"},{name:"Bm",lyric:"祢是配得稱頌的神"},{name:"G",lyric:"我要讚美敬拜祢"}]},
+     {label:"Chorus",chords:[{name:"G",lyric:"傾倒 我要將我的愛"},{name:"D",lyric:"傾倒在祢腳前"},{name:"A",lyric:"傾倒 我要將我的心"},{name:"Bm",lyric:"完全獻給祢"}]},
+   ]},
+  {title:"深刻的愛",artist:"讚美之泉",badge:"badge-other",badgeLabel:"讚美之泉",
+   key:"A",time:"4/4",bpm:70,tip:"Meditates on the depth of God's love on the cross. Slow, reverent, full of weight.",
+   sections:[
+     {label:"Verse",chords:[{name:"A",lyric:"深刻的愛 釘痕的愛"},{name:"E",lyric:"是祢為我受苦"},{name:"F#m",lyric:"深刻的愛 無盡的愛"},{name:"D",lyric:"是祢為我捨命"}]},
+     {label:"Chorus",chords:[{name:"A",lyric:"這深刻的愛 這深刻的愛"},{name:"E",lyric:"是祢在十字架上"},{name:"F#m",lyric:"流出的寶血洗淨了我"},{name:"D",lyric:""},{name:"A",lyric:"這深刻的愛 這深刻的愛"},{name:"E",lyric:"是祢用生命換來"},{name:"D",lyric:"我永遠的救贖"},{name:"D",lyric:""}]},
+   ]},
+
+  // ── Hillsong new ──────────────────────────────────────────────────────────
+  {title:"Mighty to Save",artist:"Hillsong Worship",badge:"badge-hillsong",badgeLabel:"Hillsong",
+   key:"E",time:"4/4",bpm:76,tip:"Triumphant and declaring. The chorus should feel like a proclamation.",
+   sections:[
+     {label:"Verse",chords:[{name:"E",lyric:"Everyone needs compassion"},{name:"B",lyric:"love that never fails"},{name:"A",lyric:"let mercy fall on me"},{name:"A",lyric:""}]},
+     {label:"Chorus",chords:[{name:"E",lyric:"Savior He can move the mountains"},{name:"B",lyric:"my God is mighty to save"},{name:"A",lyric:"He is mighty to save"},{name:"A",lyric:""},{name:"E",lyric:"Forever Author of salvation"},{name:"B",lyric:"He rose and conquered the grave"},{name:"A",lyric:"Jesus conquered the grave"},{name:"A",lyric:""}]},
+     {label:"Bridge",chords:[{name:"A",lyric:"Shine your light and let the whole world see"},{name:"E",lyric:"we're singing for the glory of the risen King"},{name:"B",lyric:"Jesus"},{name:"A",lyric:""}]},
+   ]},
+  {title:"The Power of Your Love",artist:"Hillsong Worship",badge:"badge-hillsong",badgeLabel:"Hillsong",
+   key:"D",time:"4/4",bpm:68,tip:"Classic Hillsong ballad. Very piano-forward. Start gentle and sparse, build to soaring chorus.",
+   sections:[
+     {label:"Verse",chords:[{name:"D",lyric:"Lord I come to You"},{name:"G",lyric:"let my heart be changed renewed"},{name:"D",lyric:"flowing from the grace"},{name:"A",lyric:"that I found in You"},{name:"D",lyric:"And Lord I come to know"},{name:"G",lyric:"the weaknesses I see in me"},{name:"Bm",lyric:"will be stripped away"},{name:"A",lyric:"by the power of Your love"}]},
+     {label:"Chorus",chords:[{name:"G",lyric:"Hold me close let Your love surround me"},{name:"D",lyric:"bring me near draw me to Your side"},{name:"A",lyric:"and as I wait I will rise up like the eagle"},{name:"Bm",lyric:""},{name:"G",lyric:"and I will soar with You"},{name:"D",lyric:"Your Spirit leads me on"},{name:"A",lyric:"in the power of Your love"},{name:"A",lyric:""}]},
+   ]},
+  {title:"I Give You My Heart",artist:"Hillsong Worship",badge:"badge-hillsong",badgeLabel:"Hillsong",
+   key:"Bb",time:"4/4",bpm:70,tip:"Simple and sincere. Every chord should feel like an act of offering. Unhurried.",
+   sections:[
+     {label:"Verse",chords:[{name:"Bb",lyric:"This is my desire"},{name:"F",lyric:"to honour You"},{name:"Gm",lyric:"Lord with all my heart"},{name:"Eb",lyric:"I worship You"},{name:"Bb",lyric:"All I have within me"},{name:"F",lyric:"I give You praise"},{name:"Gm",lyric:"all that I adore"},{name:"Eb",lyric:"is in You"}]},
+     {label:"Chorus",chords:[{name:"Bb",lyric:"Lord I give You my heart"},{name:"F",lyric:"I give You my soul"},{name:"Gm",lyric:"I live for You alone"},{name:"Eb",lyric:""},{name:"Bb",lyric:"Every breath that I take"},{name:"F",lyric:"every moment I am awake"},{name:"Eb",lyric:"Lord have Your way in me"},{name:"Bb",lyric:""}]},
+   ]},
+  {title:"O Praise the Name (Anastasis)",artist:"Hillsong Worship",badge:"badge-hillsong",badgeLabel:"Hillsong",
+   key:"D",time:"4/4",bpm:66,tip:"Majestic resurrection hymn. Slow and grand. Give each chord its full value.",
+   sections:[
+     {label:"Verse",chords:[{name:"D",lyric:"I cast my mind to Calvary"},{name:"G",lyric:"where Jesus bled and died for me"},{name:"D",lyric:"I see His wounds His hands His feet"},{name:"A",lyric:"my Savior on that cursed tree"}]},
+     {label:"Chorus",chords:[{name:"G",lyric:"O praise the Name of the Lord our God"},{name:"D",lyric:"O praise His Name forevermore"},{name:"A",lyric:"for endless days we will sing Your praise"},{name:"Bm",lyric:"oh Lord oh Lord our God"}]},
+     {label:"Bridge",chords:[{name:"Bm",lyric:"Then on the third day He rose again"},{name:"G",lyric:"glorious in majesty to reign"},{name:"D",lyric:"now seated on His heavenly throne"},{name:"A",lyric:"Jesus reigns forevermore"}]},
+   ]},
+  {title:"King of Kings",artist:"Hillsong Worship",badge:"badge-hillsong",badgeLabel:"Hillsong",
+   key:"D",time:"4/4",bpm:68,tip:"Hymn-like and sweeping. Each verse tells a new part of the gospel story. Honor each movement.",
+   sections:[
+     {label:"Verse 1",chords:[{name:"D",lyric:"In the darkness we were waiting"},{name:"A",lyric:"without hope without light"},{name:"Bm",lyric:"till from Heaven You came running"},{name:"G",lyric:"there was mercy in Your eyes"}]},
+     {label:"Chorus",chords:[{name:"G",lyric:"Praise the Father praise the Son"},{name:"D",lyric:"praise the Spirit three in one"},{name:"A",lyric:"God of glory majesty"},{name:"Bm",lyric:"praise forever to the King of kings"}]},
+     {label:"Verse 2",chords:[{name:"D",lyric:"To reveal the kingdom coming"},{name:"A",lyric:"and to reconcile the lost"},{name:"Bm",lyric:"to redeem the whole creation"},{name:"G",lyric:"You did not despise the cross"}]},
+   ]},
+  {title:"Broken Vessels (Amazing Grace)",artist:"Hillsong Worship",badge:"badge-hillsong",badgeLabel:"Hillsong",
+   key:"Db",time:"4/4",bpm:68,tip:"Starts sparse and intimate, swells into a powerful anthem. The Amazing Grace bridge is the centrepiece.",
+   sections:[
+     {label:"Verse",chords:[{name:"Db",lyric:"All these pieces broken and scattered"},{name:"Ab",lyric:"in mercy gathered mended and whole"},{name:"Bbm",lyric:"empty handed but not forsaken"},{name:"Gb",lyric:"I have been set free"}]},
+     {label:"Chorus",chords:[{name:"Db",lyric:"Amazing grace how sweet the sound"},{name:"Ab",lyric:"that saved a wretch like me"},{name:"Bbm",lyric:"I once was lost but now am found"},{name:"Gb",lyric:"was blind but now I see"}]},
+     {label:"Bridge",chords:[{name:"Gb",lyric:"Oh your grace so free washes over me"},{name:"Db",lyric:"You have made me new now life begins with You"},{name:"Ab",lyric:""},{name:"Bbm",lyric:""}]},
+   ]},
+
+  // ── Bethel new ────────────────────────────────────────────────────────────
+  {title:"You Make Me Brave",artist:"Amanda Cook / Bethel Music",badge:"badge-bethel",badgeLabel:"Bethel",
+   key:"E",time:"4/4",bpm:74,tip:"Starts quietly, verse is just piano and vocal. Let the chorus crash in with full energy.",
+   sections:[
+     {label:"Verse",chords:[{name:"E",lyric:"As Your love in wave after wave"},{name:"B",lyric:"crashes over me"},{name:"C#m",lyric:"for You are for us"},{name:"A",lyric:"You are not against us"}]},
+     {label:"Chorus",chords:[{name:"E",lyric:"You make me brave"},{name:"B",lyric:"You make me brave"},{name:"A",lyric:"You call me out beyond the shore into the waves"},{name:"A",lyric:""},{name:"E",lyric:"You make me brave"},{name:"B",lyric:"You make me brave"},{name:"A",lyric:"no fear can hinder now the promises You made"},{name:"A",lyric:""}]},
+   ]},
+  {title:"Here I Bow",artist:"Brian & Jenn Johnson / Bethel Music",badge:"badge-bethel",badgeLabel:"Bethel",
+   key:"G",time:"4/4",bpm:66,tip:"Deep reverence and surrender. Very slow and spacious. Every rest is intentional.",
+   sections:[
+     {label:"Verse",chords:[{name:"G",lyric:"With my hands lifted up"},{name:"D",lyric:"and my mouth filled with praise"},{name:"Em",lyric:"with a heart of thanksgiving"},{name:"C",lyric:"I will bless You Lord"}]},
+     {label:"Chorus",chords:[{name:"C",lyric:"Here I bow my heart before You"},{name:"G",lyric:"overwhelmed by who You are"},{name:"D",lyric:"Here I bow"},{name:"Em",lyric:""},{name:"C",lyric:"take my life and let it be Yours"},{name:"G",lyric:"I am surrendered to Your heart"},{name:"D",lyric:"Here I bow"},{name:"D",lyric:""}]},
+   ]},
+  {title:"It Is Well",artist:"Kristene DiMarco / Bethel Music",badge:"badge-bethel",badgeLabel:"Bethel",
+   key:"G",time:"4/4",bpm:68,tip:"Opens with the classic hymn tune, then builds. The bridge is powerful.",
+   sections:[
+     {label:"Verse (Hymn)",chords:[{name:"G",lyric:"When peace like a river attendeth my way"},{name:"D",lyric:"when sorrows like sea billows roll"},{name:"Em",lyric:"whatever my lot Thou hast taught me to say"},{name:"C",lyric:"it is well it is well with my soul"}]},
+     {label:"Chorus",chords:[{name:"G",lyric:"It is well with my soul"},{name:"D",lyric:"it is well it is well"},{name:"Em",lyric:"with my soul"},{name:"C",lyric:""}]},
+     {label:"Bridge",chords:[{name:"Em",lyric:"Unshakeable hope anchor for my soul"},{name:"C",lyric:"through every storm I know"},{name:"G",lyric:"it is well"},{name:"D",lyric:""}]},
+   ]},
+
+  // ── CityAlight ────────────────────────────────────────────────────────────
+  {title:"Yet Not I But Through Christ in Me",artist:"CityAlight",badge:"badge-other",badgeLabel:"CityAlight",
+   key:"D",time:"3/4",bpm:64,tip:"Gentle waltz (3/4). One of the most theologically rich modern hymns. Let each lyric land with weight.",
+   sections:[
+     {label:"Verse 1",chords:[{name:"D",lyric:"What gift of grace is Jesus my redeemer"},{name:"G",lyric:"there is no more for heaven now to give"},{name:"D",lyric:"He is my joy my righteousness and freedom"},{name:"A",lyric:"my steadfast love my deep and boundless peace"}]},
+     {label:"Chorus",chords:[{name:"G",lyric:"Yet not I but through Christ in me"},{name:"D",lyric:"yet not I but through Christ in me"},{name:"A",lyric:"yet not I but through Christ in me"},{name:"Bm",lyric:""},{name:"G",lyric:""},{name:"D",lyric:""},{name:"A",lyric:""},{name:"A",lyric:""}]},
+     {label:"Verse 2",chords:[{name:"D",lyric:"No guilt in life no fear in death"},{name:"G",lyric:"this is the power of Christ in me"},{name:"D",lyric:"from life first cry to final breath"},{name:"A",lyric:"Jesus commands my destiny"}]},
+   ]},
+
+  // ── Chris Tomlin new ──────────────────────────────────────────────────────
+  {title:"You Are My King (Amazing Love)",artist:"Chris Tomlin",badge:"badge-other",badgeLabel:"Chris Tomlin",
+   key:"A",time:"4/4",bpm:76,tip:"The pre-chorus declaration is the emotional core. Let it land.",
+   sections:[
+     {label:"Verse",chords:[{name:"A",lyric:"I am forgiven because You were forsaken"},{name:"E",lyric:"I am accepted You were condemned"},{name:"F#m",lyric:"I am alive and well Your Spirit is within me"},{name:"D",lyric:"because You died and rose again"}]},
+     {label:"Chorus",chords:[{name:"A",lyric:"Amazing love how can it be"},{name:"E",lyric:"that You my King would die for me"},{name:"F#m",lyric:"amazing love I know it is true"},{name:"D",lyric:"it is my joy to honour You"},{name:"A",lyric:"in all I do"},{name:"E",lyric:"I honour You"},{name:"D",lyric:""},{name:"D",lyric:""}]},
+   ]},
+  {title:"I Will Rise",artist:"Chris Tomlin",badge:"badge-other",badgeLabel:"Chris Tomlin",
+   key:"G",time:"4/4",bpm:72,tip:"Hopeful and victorious. Opens with tender verse then rises into a triumphant chorus.",
+   sections:[
+     {label:"Verse",chords:[{name:"G",lyric:"There is a peace I have come to know"},{name:"D",lyric:"though my heart and flesh may fail"},{name:"Em",lyric:"there is an anchor for my soul"},{name:"C",lyric:"I can say it is well"}]},
+     {label:"Chorus",chords:[{name:"G",lyric:"And I will rise when He calls my name"},{name:"D",lyric:"no more sorrow no more pain"},{name:"Em",lyric:"I will rise on eagles wings"},{name:"C",lyric:"before my God fall on my knees"},{name:"G",lyric:"and rise"},{name:"D",lyric:"I will rise"},{name:"C",lyric:""},{name:"C",lyric:""}]},
+     {label:"Bridge",chords:[{name:"Em",lyric:"And I hear the voice of many angels sing"},{name:"C",lyric:"worthy is the Lamb"},{name:"G",lyric:"and I hear the cry of every longing heart"},{name:"D",lyric:"worthy is the Lamb"}]},
+   ]},
+  {title:"Whom Shall I Fear (God of Angel Armies)",artist:"Chris Tomlin",badge:"badge-other",badgeLabel:"Chris Tomlin",
+   key:"G",time:"4/4",bpm:80,tip:"Bold and confident. Keep the LH steady and rhythmic. The chorus should feel like an army marching.",
+   sections:[
+     {label:"Verse",chords:[{name:"G",lyric:"You hear me when I call"},{name:"D",lyric:"You are my morning song"},{name:"Em",lyric:"though darkness fills the night"},{name:"C",lyric:"it cannot hide the light"}]},
+     {label:"Chorus",chords:[{name:"G",lyric:"And I know who goes before me"},{name:"D",lyric:"I know who stands behind"},{name:"Em",lyric:"the God of angel armies"},{name:"C",lyric:"is always by my side"},{name:"G",lyric:"the One who reigns forever"},{name:"D",lyric:"He is a friend of mine"},{name:"Em",lyric:"the God of angel armies"},{name:"C",lyric:"is always by my side"}]},
+   ]},
+  {title:"He Has Done Great Things",artist:"Chris Tomlin feat. Phil Wickham",badge:"badge-other",badgeLabel:"Chris Tomlin",
+   key:"G",time:"4/4",bpm:84,tip:"Celebratory and anthemic. Play it joyfully with full energy.",
+   sections:[
+     {label:"Verse",chords:[{name:"G",lyric:"Sing out with joy"},{name:"D",lyric:"let praises fill the sky"},{name:"Em",lyric:"our God is faithful"},{name:"C",lyric:"He has done great things"}]},
+     {label:"Chorus",chords:[{name:"G",lyric:"He has done great things"},{name:"D",lyric:"He has done great things"},{name:"Em",lyric:"lift your voice and sing"},{name:"C",lyric:"for He has done great things"}]},
+   ]},
+
+  // ── Kari Jobe ─────────────────────────────────────────────────────────────
+  {title:"I Am Not Alone",artist:"Kari Jobe",badge:"badge-other",badgeLabel:"Kari Jobe",
+   key:"G",time:"4/4",bpm:68,tip:"An anthem of confidence. The chorus should feel like a declaration. Build each repeat.",
+   sections:[
+     {label:"Verse",chords:[{name:"G",lyric:"When I walk through deep waters"},{name:"D",lyric:"I know that You will be with me"},{name:"Em",lyric:"when I am standing in the fire"},{name:"C",lyric:"I will not be overcome"}]},
+     {label:"Chorus",chords:[{name:"G",lyric:"You will go before me"},{name:"D",lyric:"You will never leave me"},{name:"Em",lyric:"I am not alone"},{name:"C",lyric:""},{name:"G",lyric:"You will go before me"},{name:"D",lyric:"You will never leave me"},{name:"Em",lyric:"I am not alone"},{name:"C",lyric:""}]},
+     {label:"Bridge",chords:[{name:"Em",lyric:"In the midst of deep sorrow"},{name:"C",lyric:"I see Your light is breaking through"},{name:"G",lyric:"the shadows disappear"},{name:"D",lyric:"and my fear is overcome"}]},
+   ]},
+  {title:"The Blessing",artist:"Kari Jobe & Cody Carnes",badge:"badge-other",badgeLabel:"Kari Jobe",
+   key:"D",time:"4/4",bpm:68,tip:"Based on Numbers 6:24-26. Meditative and priestly. Let the blessing sink in slowly.",
+   sections:[
+     {label:"Verse",chords:[{name:"D",lyric:"The Lord bless you and keep you"},{name:"A",lyric:"make His face shine upon you"},{name:"Bm",lyric:"and be gracious to you"},{name:"G",lyric:""},{name:"D",lyric:"The Lord turn His face toward you"},{name:"A",lyric:"and give you peace"},{name:"Bm",lyric:""},{name:"G",lyric:""}]},
+     {label:"Chorus",chords:[{name:"G",lyric:"Amen amen amen"},{name:"D",lyric:""},{name:"A",lyric:""},{name:"A",lyric:""}]},
+     {label:"Bridge",chords:[{name:"D",lyric:"May His favour be upon you"},{name:"A",lyric:"and a thousand generations"},{name:"Bm",lyric:"and your family and your children"},{name:"G",lyric:"and their children and their children"}]},
+   ]},
+  {title:"Your Nature",artist:"Kari Jobe",badge:"badge-other",badgeLabel:"Kari Jobe",
+   key:"E",time:"4/4",bpm:70,tip:"A tender declaration of who God is. Build slowly. The repetition is a meditative anchor.",
+   sections:[
+     {label:"Verse",chords:[{name:"E",lyric:"Your nature is love"},{name:"B",lyric:"Your nature is peace"},{name:"C#m",lyric:"Your nature is joy"},{name:"A",lyric:"and Your nature is to save"}]},
+     {label:"Chorus",chords:[{name:"E",lyric:"You are love You are love"},{name:"B",lyric:"and the whole world needs to know"},{name:"C#m",lyric:"You are love You are love"},{name:"A",lyric:"and Your love will never go"}]},
+   ]},
+
+  // ── Charity Gayle ─────────────────────────────────────────────────────────
+  {title:"Thank You Jesus for the Blood",artist:"Charity Gayle",badge:"badge-other",badgeLabel:"Charity Gayle",
+   key:"G",time:"4/4",bpm:78,tip:"Revival energy. Play with fire and joy. Let the chorus build each time through.",
+   sections:[
+     {label:"Verse",chords:[{name:"G",lyric:"There is power in the name of Jesus"},{name:"D",lyric:"there is power in His blood"},{name:"Em",lyric:"there is power in the name of Jesus"},{name:"C",lyric:"there is power in His blood"}]},
+     {label:"Chorus",chords:[{name:"G",lyric:"Thank You Jesus for the blood applied"},{name:"D",lyric:"thank You Jesus it has washed me white"},{name:"Em",lyric:"thank You Jesus You have saved my life"},{name:"C",lyric:"brought me from the darkness into light"}]},
+     {label:"Bridge",chords:[{name:"Em",lyric:"There is nothing that can wash away my sin"},{name:"C",lyric:"nothing but the blood of Jesus"},{name:"G",lyric:"there is nothing that can make me whole again"},{name:"D",lyric:"nothing but the blood of Jesus"}]},
+   ]},
+  {title:"I Speak Jesus",artist:"Charity Gayle",badge:"badge-other",badgeLabel:"Charity Gayle",
+   key:"D",time:"4/4",bpm:72,tip:"Simple and powerful. The whole song is one declaration. Let the piano breathe and lyrics do the heavy lifting.",
+   sections:[
+     {label:"Verse",chords:[{name:"D",lyric:"I just want to speak the Name of Jesus"},{name:"A",lyric:"over every heart and every mind"},{name:"Bm",lyric:"cause I know there is peace within Your presence"},{name:"G",lyric:"I speak Jesus"}]},
+     {label:"Chorus",chords:[{name:"D",lyric:"Your Name is power"},{name:"A",lyric:"Your Name is healing"},{name:"Bm",lyric:"Your Name is life"},{name:"G",lyric:"break every stronghold"},{name:"D",lyric:"shine through the shadows"},{name:"A",lyric:"burn like a fire"},{name:"G",lyric:"I speak Jesus"},{name:"G",lyric:""}]},
+     {label:"Bridge",chords:[{name:"Bm",lyric:"Shout Jesus from the mountains"},{name:"G",lyric:"Jesus in the streets"},{name:"D",lyric:"Jesus in the darkness"},{name:"A",lyric:"over every enemy"}]},
+   ]},
+
+  // ── 約書亞樂團 (more) ────────────────────────────────────────────────────
+  {title:"榮耀歸於真神",artist:"約書亞樂團",badge:"badge-other",badgeLabel:"約書亞樂團",
+   key:"G",time:"4/4",bpm:80,
+   tip:"Celebratory and full of praise. Play the chorus with full confidence — this is a declaration song. Build energy through each repetition.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"G",lyric:"榮耀歸於真神"},
+       {name:"D",lyric:"榮耀歸於真神"},
+       {name:"Em",lyric:"在最高處有榮耀"},
+       {name:"C",lyric:"願祢名受尊崇"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"G",lyric:"哈利路亞 哈利路亞"},
+       {name:"D",lyric:"讚美我們的神"},
+       {name:"Em",lyric:"哈利路亞 哈利路亞"},
+       {name:"C",lyric:"榮耀歸於真神"},
+       {name:"G",lyric:""},
+       {name:"D",lyric:""},
+       {name:"C",lyric:""},
+       {name:"C",lyric:""},
+     ]},
+   ]},
+  {title:"祢的同在就是一切",artist:"約書亞樂團",badge:"badge-other",badgeLabel:"約書亞樂團",
+   key:"A",time:"4/4",bpm:68,
+   tip:"Slow and worshipful — the title means Your presence is everything. Keep the LH very simple, root and fifth only, letting the RH melody carry the song.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"A",lyric:"祢的同在就是一切"},
+       {name:"E",lyric:"我最渴慕的就是祢"},
+       {name:"F#m",lyric:"祢的同在就是一切"},
+       {name:"D",lyric:"除祢以外我別無所求"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"D",lyric:"我要尋求祢的面"},
+       {name:"A",lyric:"我要進入祢同在"},
+       {name:"E",lyric:"在祢面前我俯伏敬拜"},
+       {name:"F#m",lyric:"主祢是我的一切"},
+       {name:"D",lyric:""},
+       {name:"A",lyric:""},
+       {name:"E",lyric:""},
+       {name:"E",lyric:""},
+     ]},
+   ]},
+  {title:"我心旋律",artist:"約書亞樂團",badge:"badge-other",badgeLabel:"約書亞樂團",
+   key:"G",time:"4/4",bpm:72,
+   tip:"Joyful and flowing. The title means melody of my heart. Light, bouncy feel — don't play too heavily. Let the music dance.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"G",lyric:"我心旋律 是讚美祢"},
+       {name:"D",lyric:"我口頌讚 是歌頌祢"},
+       {name:"Em",lyric:"我一生一世 都要愛祢"},
+       {name:"C",lyric:"直到永遠 讚美祢"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"C",lyric:"哈利路亞 哈利路亞"},
+       {name:"G",lyric:"我要讚美祢"},
+       {name:"D",lyric:"哈利路亞 哈利路亞"},
+       {name:"Em",lyric:"直到永遠"},
+       {name:"C",lyric:"我心旋律 獻給祢"},
+       {name:"G",lyric:"我要讚美祢"},
+       {name:"D",lyric:"哈利路亞"},
+       {name:"D",lyric:""},
+     ]},
+   ]},
+  {title:"寶貴十架",artist:"約書亞樂團",badge:"badge-other",badgeLabel:"約書亞樂團",
+   key:"Bb",time:"4/4",bpm:66,
+   tip:"Based on the hymn 'The Old Rugged Cross'. Deep and reverent. Play with great tenderness and weight on every chord change.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"Bb",lyric:"在各各他山丘上"},
+       {name:"Eb",lyric:"有一架舊舊木頭十字架"},
+       {name:"Bb",lyric:"那是我最看重的"},
+       {name:"F",lyric:"因為主耶穌為我死在上面"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"Bb",lyric:"我要永遠愛那十架"},
+       {name:"Eb",lyric:"直到我的生命結束"},
+       {name:"Bb",lyric:"我要背負那舊舊十架"},
+       {name:"F",lyric:"換得那榮耀冠冕"},
+       {name:"Bb",lyric:""},
+       {name:"Eb",lyric:""},
+       {name:"Bb",lyric:""},
+       {name:"F",lyric:""},
+     ]},
+   ]},
+  {title:"這一生最美的祝福",artist:"約書亞樂團",badge:"badge-other",badgeLabel:"約書亞樂團",
+   key:"D",time:"4/4",bpm:70,
+   tip:"One of the most beloved Taiwanese worship songs. Gentle and grateful. The chorus is the emotional peak — play it with full warmth.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"D",lyric:"這一生最美的祝福"},
+       {name:"A",lyric:"就是認識了你"},
+       {name:"Bm",lyric:"這一生最美的祝福"},
+       {name:"G",lyric:"就是得著了你"},
+       {name:"D",lyric:"在我軟弱的時候"},
+       {name:"A",lyric:"你是我的力量"},
+       {name:"Bm",lyric:"在我孤單的時候"},
+       {name:"G",lyric:"你是我的安慰"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"G",lyric:"謝謝你 愛了我"},
+       {name:"D",lyric:"謝謝你 救了我"},
+       {name:"A",lyric:"謝謝你 讓我能認識你"},
+       {name:"Bm",lyric:""},
+       {name:"G",lyric:"謝謝你 陪著我"},
+       {name:"D",lyric:"謝謝你 不棄絕我"},
+       {name:"A",lyric:"謝謝你 讓我能親近你"},
+       {name:"D",lyric:""},
+     ]},
+   ]},
+  {title:"恩典之路",artist:"約書亞樂團",badge:"badge-other",badgeLabel:"約書亞樂團",
+   key:"G",time:"4/4",bpm:72,
+   tip:"The title means path of grace. Steady and faithful in feel. The G→Em→C→D loop underpins the whole song — keep it grounded.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"G",lyric:"我這一生的道路"},
+       {name:"Em",lyric:"充滿了恩典"},
+       {name:"C",lyric:"主的帶領永不偏差"},
+       {name:"D",lyric:""},
+       {name:"G",lyric:"走過了高山低谷"},
+       {name:"Em",lyric:"主愛不改變"},
+       {name:"C",lyric:"因為祢我有力量"},
+       {name:"D",lyric:"繼續往前"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"G",lyric:"恩典之路引我回到你"},
+       {name:"Em",lyric:"十字架愛讓我重新開始"},
+       {name:"C",lyric:"每一天都是新的恩典"},
+       {name:"D",lyric:"讚美祢的名"},
+       {name:"G",lyric:""},
+       {name:"Em",lyric:""},
+       {name:"C",lyric:""},
+       {name:"D",lyric:""},
+     ]},
+   ]},
+  {title:"你是我的力量",artist:"約書亞樂團",badge:"badge-other",badgeLabel:"約書亞樂團",
+   key:"E",time:"4/4",bpm:74,
+   tip:"Uplifting declaration. The title means You are my strength. Build through the verse and let the chorus land with full confidence.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"E",lyric:"你是我的力量"},
+       {name:"B",lyric:"你是我的盼望"},
+       {name:"C#m",lyric:"在每一個清晨"},
+       {name:"A",lyric:"我都要尋求你"},
+       {name:"E",lyric:"你是我的倚靠"},
+       {name:"B",lyric:"你是我的依靠"},
+       {name:"C#m",lyric:"在每一個困難中"},
+       {name:"A",lyric:"你都在我身旁"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"E",lyric:"你是我力量 你是我的神"},
+       {name:"B",lyric:"我要一生跟隨你"},
+       {name:"C#m",lyric:"你是我的一切"},
+       {name:"A",lyric:"我要讚美你"},
+       {name:"E",lyric:""},
+       {name:"B",lyric:""},
+       {name:"C#m",lyric:""},
+       {name:"A",lyric:""},
+     ]},
+   ]},
+  {title:"我相信",artist:"約書亞樂團",badge:"badge-other",badgeLabel:"約書亞樂團",
+   key:"C",time:"4/4",bpm:76,
+   tip:"A creed-like declaration song — the title means I believe. Confident and steady. Every chord should feel like a step of faith.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"C",lyric:"我相信神是創造者"},
+       {name:"G",lyric:"我相信祂愛我"},
+       {name:"Am",lyric:"我相信耶穌為我死"},
+       {name:"F",lyric:"又從死裡復活"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"F",lyric:"我相信 我相信"},
+       {name:"C",lyric:"我相信神的話語"},
+       {name:"G",lyric:"我相信 我相信"},
+       {name:"Am",lyric:"我相信祂的應許"},
+       {name:"F",lyric:"無論環境如何改變"},
+       {name:"C",lyric:"我仍然相信"},
+       {name:"G",lyric:""},
+       {name:"C",lyric:""},
+     ]},
+   ]},
+
+  // ── 讚美之泉 (more) ───────────────────────────────────────────────────────
+  {title:"我心所愛",artist:"讚美之泉",badge:"badge-other",badgeLabel:"讚美之泉",
+   key:"G",time:"4/4",bpm:68,
+   tip:"Intimate love song to God. The title means the one my heart loves. Very gentle and tender — let the dynamics stay soft throughout.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"G",lyric:"我心所愛 唯有祢"},
+       {name:"D",lyric:"我的靈魂 渴慕祢"},
+       {name:"Em",lyric:"在祢面前 我敞開"},
+       {name:"C",lyric:"接受祢的愛"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"C",lyric:"祢是我的神 祢是我的王"},
+       {name:"G",lyric:"我要一生讚美祢"},
+       {name:"D",lyric:"祢是我的愛 祢是我的光"},
+       {name:"Em",lyric:"照亮我每一天"},
+       {name:"C",lyric:"我心所愛"},
+       {name:"G",lyric:"唯有祢"},
+       {name:"D",lyric:""},
+       {name:"G",lyric:""},
+     ]},
+   ]},
+  {title:"耶穌我愛祢",artist:"讚美之泉",badge:"badge-other",badgeLabel:"讚美之泉",
+   key:"D",time:"4/4",bpm:70,
+   tip:"Simple and direct — just three words: Jesus I love You. Let the simplicity be the power. Unhurried and sincere.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"D",lyric:"耶穌我愛祢"},
+       {name:"A",lyric:"耶穌我愛祢"},
+       {name:"Bm",lyric:"祢是我生命的主"},
+       {name:"G",lyric:"我要愛祢"},
+       {name:"D",lyric:"耶穌我讚美祢"},
+       {name:"A",lyric:"耶穌我敬拜祢"},
+       {name:"Bm",lyric:"祢是我生命的主"},
+       {name:"G",lyric:"我要讚美祢"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"G",lyric:"我愛祢勝過一切"},
+       {name:"D",lyric:"我愛祢超越萬物"},
+       {name:"A",lyric:"我要用我的一生"},
+       {name:"Bm",lyric:"來愛祢"},
+       {name:"G",lyric:""},
+       {name:"D",lyric:""},
+       {name:"A",lyric:""},
+       {name:"A",lyric:""},
+     ]},
+   ]},
+  {title:"我要歌唱",artist:"讚美之泉",badge:"badge-other",badgeLabel:"讚美之泉",
+   key:"A",time:"4/4",bpm:80,
+   tip:"Upbeat and joyful. The title means I will sing. A lighter, bouncy feel — play with joy and don't overthink it.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"A",lyric:"我要歌唱讚美我的主"},
+       {name:"E",lyric:"祂是我的神"},
+       {name:"F#m",lyric:"我要舉手讚美我的主"},
+       {name:"D",lyric:"榮耀歸於祂"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"A",lyric:"我要歌唱 我要歌唱"},
+       {name:"E",lyric:"用我的全心讚美祢"},
+       {name:"F#m",lyric:"我要歌唱 我要歌唱"},
+       {name:"D",lyric:"讚美耶和華"},
+       {name:"A",lyric:""},
+       {name:"E",lyric:""},
+       {name:"D",lyric:""},
+       {name:"D",lyric:""},
+     ]},
+   ]},
+  {title:"永遠歌唱",artist:"讚美之泉",badge:"badge-other",badgeLabel:"讚美之泉",
+   key:"G",time:"4/4",bpm:74,
+   tip:"The title means sing forever. Steady worship song with a strong sense of eternity. Build each chorus slightly louder than the last.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"G",lyric:"我要永遠歌唱"},
+       {name:"D",lyric:"永遠讚美祢"},
+       {name:"Em",lyric:"直到見祢面"},
+       {name:"C",lyric:"我要永遠歌唱"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"C",lyric:"永遠歌唱 永遠讚美"},
+       {name:"G",lyric:"高聲呼喊 主是王"},
+       {name:"D",lyric:"永遠歌唱 永遠敬拜"},
+       {name:"Em",lyric:"直到見祢面"},
+       {name:"C",lyric:""},
+       {name:"G",lyric:""},
+       {name:"D",lyric:""},
+       {name:"D",lyric:""},
+     ]},
+   ]},
+  {title:"祢真偉大",artist:"讚美之泉",badge:"badge-other",badgeLabel:"讚美之泉",
+   key:"Bb",time:"4/4",bpm:76,
+   tip:"The title means How Great You Are — echoing the classic hymn spirit but in Chinese. Grand and full. Play the chorus boldly.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"Bb",lyric:"主祢真偉大"},
+       {name:"F",lyric:"祢的作為何等奇妙"},
+       {name:"Gm",lyric:"看天空諸星"},
+       {name:"Eb",lyric:"都是祢手所造"},
+       {name:"Bb",lyric:"祢的慈愛永遠長存"},
+       {name:"F",lyric:"祢的信實永不改變"},
+       {name:"Gm",lyric:"我要一生讚美祢"},
+       {name:"Eb",lyric:"我的神"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"Bb",lyric:"祢真偉大 祢真偉大"},
+       {name:"Eb",lyric:"我心靈高唱讚美歌"},
+       {name:"Bb",lyric:"祢真偉大 祢真偉大"},
+       {name:"F",lyric:"我的神祢真偉大"},
+       {name:"Bb",lyric:""},
+       {name:"Eb",lyric:""},
+       {name:"Bb",lyric:""},
+       {name:"F",lyric:""},
+     ]},
+   ]},
+  {title:"以馬內利",artist:"讚美之泉",badge:"badge-other",badgeLabel:"讚美之泉",
+   key:"E",time:"4/4",bpm:68,
+   tip:"Emmanuel — God with us. A Christmas worship song but sung year-round. Reverent and awe-filled. Let each word carry its full meaning.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"E",lyric:"以馬內利 神與我們同在"},
+       {name:"B",lyric:"這是何等奇妙的愛"},
+       {name:"C#m",lyric:"全能的神 降世為人"},
+       {name:"A",lyric:"成為我們的救主"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"A",lyric:"以馬內利 以馬內利"},
+       {name:"E",lyric:"神與我們同在"},
+       {name:"B",lyric:"以馬內利 以馬內利"},
+       {name:"C#m",lyric:"直到永永遠遠"},
+       {name:"A",lyric:""},
+       {name:"E",lyric:""},
+       {name:"B",lyric:""},
+       {name:"B",lyric:""},
+     ]},
+   ]},
+  {title:"主在這裡",artist:"讚美之泉",badge:"badge-other",badgeLabel:"讚美之泉",
+   key:"D",time:"4/4",bpm:66,
+   tip:"The title means the Lord is here. Still and peaceful. Perfect for entering a time of worship. Keep everything gentle and expectant.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"D",lyric:"主在這裡"},
+       {name:"A",lyric:"聖潔的主在這裡"},
+       {name:"Bm",lyric:"我要在祢面前俯伏"},
+       {name:"G",lyric:"敬拜祢"},
+       {name:"D",lyric:"主在這裡"},
+       {name:"A",lyric:"榮耀的主在這裡"},
+       {name:"Bm",lyric:"我要獻上我的心"},
+       {name:"G",lyric:"給祢"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"G",lyric:"我要尋求祢的面"},
+       {name:"D",lyric:"在祢同在中等候"},
+       {name:"A",lyric:"我要降服在祢面前"},
+       {name:"Bm",lyric:"主祢是我的一切"},
+       {name:"G",lyric:""},
+       {name:"D",lyric:""},
+       {name:"A",lyric:""},
+       {name:"A",lyric:""},
+     ]},
+   ]},
+  {title:"有一條路",artist:"讚美之泉",badge:"badge-other",badgeLabel:"讚美之泉",
+   key:"G",time:"4/4",bpm:72,
+   tip:"The title means there is a way. Testimonial and hopeful. The progression is simple but the emotional journey through the song is profound.",
+   sections:[
+     {label:"Verse",chords:[
+       {name:"G",lyric:"有一條路 通往天家"},
+       {name:"D",lyric:"那就是耶穌基督"},
+       {name:"Em",lyric:"有一位神 愛了世人"},
+       {name:"C",lyric:"賜下祂獨生的兒子"},
+     ]},
+     {label:"Chorus",chords:[
+       {name:"C",lyric:"這條路 就是真理生命"},
+       {name:"G",lyric:"耶穌說我就是道路"},
+       {name:"D",lyric:"藉著祂 我們能到父那裡"},
+       {name:"Em",lyric:"得著永生"},
+       {name:"C",lyric:""},
+       {name:"G",lyric:""},
+       {name:"D",lyric:""},
+       {name:"D",lyric:""},
+     ]},
+   ]},
+
+];
+
+// ══════════════════════════════════════════════════════════════════════════════
+// TAB SWITCHING
+// ══════════════════════════════════════════════════════════════════════════════
+function switchTab(tab) {
+  stopAll(); resetAllPlayBtns();
+  ['chords','progressions','songs','scales','circle'].forEach(function(t) {
+    var te=document.getElementById('tab-'+t), be=document.getElementById('btn-'+t);
+    if(te) te.style.display = t===tab?'block':'none';
+    if(be) be.className = 'tab-btn'+(t===tab?' active':'');
+  });
+  if(tab==='scales') renderScales();
+  if(tab==='circle') renderCircle();
+}
+
+// Track the currently active seq button so we can reset it on stop
+let activeSeqBtn = null;
+function resetAllPlayBtns() {
+  if (activeSeqBtn) {
+    activeSeqBtn.innerHTML = PLAY_ICON + (activeSeqBtn.dataset.label||' Play');
+    activeSeqBtn.classList.remove('playing');
+    activeSeqBtn = null;
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// CHORD LIBRARY
+// ══════════════════════════════════════════════════════════════════════════════
+const ALL_CHORDS = [];
+for (const root of NOTES) {
+  const ri = NOTES.indexOf(root);
+  for (const ct of CHORD_TYPES) {
+    ALL_CHORDS.push({root, rootIdx:ri, type:ct, name:root+ct.symbol, fullName:root+' '+ct.label,
+      noteNames:ct.intervals.map(i=>NOTES[(ri+i)%12])});
+  }
+}
+let activeRoot=null, activeType=null, searchQuery='';
+
+function renderFilters() {
+  const rd = document.getElementById('rootFilters'); rd.innerHTML='';
+  const b0 = document.createElement('button'); b0.textContent='All'; b0.className=activeRoot===null?'active':'';
+  b0.onclick=()=>{activeRoot=null;renderFilters();renderGrid();}; rd.appendChild(b0);
+  for (const n of NOTES) {
+    const b=document.createElement('button'); b.textContent=NOTE_DISPLAY[n]||n;
+    b.className=activeRoot===n?'active':'';
+    b.onclick=()=>{activeRoot=n;renderFilters();renderGrid();}; rd.appendChild(b);
+  }
+  const td = document.getElementById('typeFilters'); td.innerHTML='';
+  const b1 = document.createElement('button'); b1.textContent='All'; b1.className=activeType===null?'active':'';
+  b1.onclick=()=>{activeType=null;renderFilters();renderGrid();}; td.appendChild(b1);
+  for (const ct of CHORD_TYPES) {
+    const b=document.createElement('button'); b.textContent=ct.label;
+    b.className=activeType===ct.id?'active':'';
+    b.onclick=()=>{activeType=ct.id;renderFilters();renderGrid();}; td.appendChild(b);
+  }
+}
+
+const PLAY_ICON = `<svg viewBox="0 0 10 10" fill="currentColor"><polygon points="2,1 9,5 2,9"/></svg>`;
+const STOP_ICON = `<svg viewBox="0 0 10 10" fill="currentColor"><rect x="2" y="1" width="2.5" height="8"/><rect x="5.5" y="1" width="2.5" height="8"/></svg>`;
+
+function renderGrid() {
+  const grid = document.getElementById('grid');
+  document.getElementById('countText').innerHTML='';
+  let cs = ALL_CHORDS;
+  if (activeRoot) cs = cs.filter(c=>c.root===activeRoot);
+  if (activeType) cs = cs.filter(c=>c.type.id===activeType);
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    cs = cs.filter(c=>c.name.toLowerCase().includes(q)||c.fullName.toLowerCase().includes(q)||
+      c.type.label.toLowerCase().includes(q)||c.noteNames.join(' ').toLowerCase().includes(q));
+  }
+  document.getElementById('countText').innerHTML = 'Showing <strong>'+cs.length+'</strong> chord'+(cs.length!==1?'s':'');
+  grid.innerHTML='';
+  if (!cs.length) { grid.innerHTML='<div class="empty-state">No chords match your filters.</div>'; return; }
+  cs.forEach((c,i) => {
+    const card = document.createElement('div'); card.className='chord-card';
+    card.style.animationDelay = Math.min(i*.02,.4)+'s';
+    const rhSet = semiSet(c.rootIdx, c.type.intervals);
+    const lhIv = getLHIv(c.type.id); const lhSet = semiSet(c.rootIdx, lhIv);
+    const lhNotes = lhIv.map(iv=>NOTES[(c.rootIdx+iv)%12]);
+    const rhAudio = c.type.intervals.map(iv=>(c.rootIdx+iv)%12);
+    const lhAudio = lhIv.map(iv=>(c.rootIdx+iv)%12);
+    const pills = c.type.inames.map((n,j)=>'<span class="interval-pill">'+n+' = '+c.noteNames[j]+'</span>').join('');
+    card.innerHTML=
+      '<div class="chord-header">' +
+        '<div class="chord-header-left"><div class="chord-name">'+c.name+'</div><div class="chord-type">'+c.type.label+'</div></div>' +
+        '<button class="play-btn" data-rh=\''+JSON.stringify(rhAudio)+'\' data-lh=\''+JSON.stringify(lhAudio)+'\'>'+PLAY_ICON+' Play</button>' +
+      '</div>' +
+      '<div class="hands-wrap">' +
+        '<div class="hand-row">' +
+          '<div class="hand-label"><div class="dot dot-rh"></div>Right hand · <span style="color:var(--text)">'+c.noteNames.join(' – ')+'</span></div>' +
+          buildPiano(rhSet,new Set(),false) +
+        '</div>' +
+        '<div class="hand-row">' +
+          '<div class="hand-label"><div class="dot dot-lh"></div>Left hand · <span style="color:var(--text)">'+lhNotes.join(' – ')+'</span></div>' +
+          buildPiano(new Set(),lhSet,false) +
+        '</div>' +
+      '</div>' +
+      '<div class="interval-row">'+pills+'</div>';
+    const pb = card.querySelector('.play-btn'); let rt=null;
+    pb.addEventListener('click', () => {
+      getACtx(); if(rt) clearTimeout(rt);
+      playChordOrArp(JSON.parse(pb.dataset.rh), JSON.parse(pb.dataset.lh), 2.0);
+      pb.innerHTML=STOP_ICON+' Playing'; pb.classList.add('playing');
+      rt=setTimeout(()=>{pb.innerHTML=PLAY_ICON+' Play';pb.classList.remove('playing');},2200);
+    });
+    grid.appendChild(card);
+  });
+}
+document.getElementById('searchInput').addEventListener('input', e=>{searchQuery=e.target.value.trim();renderGrid();});
+
+// ══════════════════════════════════════════════════════════════════════════════
+// PROGRESSIONS
+// ══════════════════════════════════════════════════════════════════════════════
+let activeCat = null;
+const progKeyEl = document.getElementById('progKey');
+for (const n of NOTES) { const o=document.createElement('option'); o.value=n; o.textContent=NOTE_DISPLAY[n]||n; progKeyEl.appendChild(o); }
+progKeyEl.addEventListener('change', renderProgressions);
+document.getElementById('progMode').addEventListener('change', renderProgressions);
+
+const catDiv = document.getElementById('catFilters');
+function buildCatBtns() {
+  catDiv.innerHTML='';
+  const b0=document.createElement('button'); b0.textContent='All'; b0.className=activeCat===null?'active':'';
+  b0.onclick=()=>{activeCat=null;buildCatBtns();renderProgressions();}; catDiv.appendChild(b0);
+  for (const cat of CATEGORIES) {
+    const b=document.createElement('button'); b.textContent=cat; b.className=activeCat===cat?'active':'';
+    b.onclick=()=>{activeCat=cat;buildCatBtns();renderProgressions();}; catDiv.appendChild(b);
+  }
+}
+
+function makeSeqButton(label, stepsGetter, getHighlightEls) {
+  // Returns a button element. Clicking plays/stops the sequence.
+  const btn = document.createElement('button');
+  btn.className='seq-btn';
+  btn.dataset.label=' '+label;
+  btn.innerHTML=PLAY_ICON+' '+label;
+
+  btn.addEventListener('click', () => {
+    getACtx();
+    if (btn.classList.contains('playing')) {
+      // STOP
+      stopAll();
+      resetAllPlayBtns();
+      getHighlightEls().forEach(el=>{if(el)el.classList.remove('playing-now');});
+      return;
+    }
+    // Stop any other playing sequence first
+    stopAll();
+    resetAllPlayBtns();
+    getHighlightEls().forEach(el=>{if(el)el.classList.remove('playing-now');});
+
+    // Start this one
+    btn.innerHTML=STOP_ICON+' Stop';
+    btn.classList.add('playing');
+    activeSeqBtn = btn;
+
+    const bpmVal = btn._bpmGetter ? btn._bpmGetter() : 72;
+    const steps = stepsGetter();
+    playSequence(steps, bpmVal,
+      (idx) => {
+        getHighlightEls().forEach((el,j)=>{if(el)el.classList.toggle('playing-now',j===idx);});
+      },
+      () => {
+        if(btn._loopGetter && btn._loopGetter() && activeSeqBtn===btn) {
+          var bpmVal2 = btn._bpmGetter ? btn._bpmGetter() : 72;
+          playSequence(stepsGetter(), bpmVal2,
+            (idx2) => { getHighlightEls().forEach((el,j)=>{if(el)el.classList.toggle('playing-now',j===idx2);}); },
+            arguments.callee
+          );
+          return;
+        }
+        btn.innerHTML=PLAY_ICON+' '+label;
+        btn.classList.remove('playing');
+        if(activeSeqBtn===btn) activeSeqBtn=null;
+        getHighlightEls().forEach(el=>{if(el)el.classList.remove('playing-now');});
+      }
+    );
+  });
+  return btn;
+}
+
+function renderProgressions() {
+  stopAll(); resetAllPlayBtns();
+  const rootName=progKeyEl.value, ri=NOTES.indexOf(rootName);
+  const mode=document.getElementById('progMode').value;
+  const diatonic=getDiatonic(ri,mode);
+  const section=document.getElementById('progSection'); section.innerHTML='';
+  let progs=PROGRESSIONS; if(activeCat) progs=progs.filter(p=>p.cat===activeCat);
+  const grouped={}; for(const p of progs){if(!grouped[p.cat])grouped[p.cat]=[];grouped[p.cat].push(p);}
+  let delay=0;
+  for (const [cat,list] of Object.entries(grouped)) {
+    const wrap=document.createElement('div');
+    wrap.innerHTML='<div class="prog-section-title">'+cat+'</div>';
+    const grp=document.createElement('div'); grp.className='cat-group';
+    for (const prog of list) {
+      const degrees=mode==='major'?prog.degM:prog.degm;
+      const romans=mode==='major'?prog.romM:prog.romm;
+      const steps=degrees.map((deg,i)=>{
+        const dc=diatonic[deg%7]; const lhIv=getLHIv(dc.ct.id);
+        return {...dc,romanLabel:romans[i],lhIv,
+          rhAudio:dc.ct.intervals.map(iv=>(dc.noteIdx+iv)%12),
+          lhAudio:lhIv.map(iv=>(dc.noteIdx+iv)%12)};
+      });
+      const pid='p_'+Math.random().toString(36).slice(2,8);
+      let flowHTML='<div class="chord-flow" id="'+pid+'">';
+      steps.forEach((s,si)=>{
+        const rhNotes=s.ct.intervals.map(iv=>NOTES[(s.noteIdx+iv)%12]);
+        const lhNotes=s.lhIv.map(iv=>NOTES[(s.noteIdx+iv)%12]);
+        const rhSet=semiSet(s.noteIdx,s.ct.intervals);
+        const lhSet=semiSet(s.noteIdx,s.lhIv);
+        flowHTML+='<div class="flow-chord" id="'+pid+'_'+si+'">' +
+          '<div class="flow-chord-top"><span class="flow-roman">'+s.romanLabel+'</span><span class="flow-name">'+s.chordName+'</span></div>' +
+          '<div class="flow-hand-label" style="color:var(--rh)">RH · <span style="color:var(--text-dim)">'+rhNotes.join(' ')+'</span></div>' +
+          buildPiano(rhSet,new Set(),true) +
+          '<div class="flow-hand-label" style="color:var(--lh)">LH · <span style="color:var(--text-dim)">'+lhNotes.join(' ')+'</span></div>' +
+          buildPiano(new Set(),lhSet,true) +
+        '</div>';
+      });
+      flowHTML+='</div>';
+      const card=document.createElement('div'); card.className='prog-card';
+      card.style.animationDelay=(delay*.04)+'s'; delay++;
+      const dispRoot=NOTE_DISPLAY[rootName]||rootName;
+      card.innerHTML=
+        '<div class="prog-card-header">' +
+          '<div class="prog-title-block">' +
+            '<div class="prog-name">'+prog.name+'</div>' +
+            '<div class="prog-subtitle">'+romans.join(' – ')+' · '+dispRoot+' '+mode+'</div>' +
+          '</div>' +
+          '<div class="prog-header-right">' +
+            '<div class="prog-mood '+prog.mood+'">'+prog.moodLabel+'</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="prog-desc">'+prog.desc+'</div>' +
+        flowHTML +
+        '<div class="prog-examples"><strong>Heard in:</strong> '+prog.examples+'</div>';
+      // Append seq button
+      const seqBtn = makeSeqButton('Play Progression',
+        () => steps.map(s=>({rh:s.rhAudio,lh:s.lhAudio})),
+        () => steps.map((_,j)=>document.getElementById(pid+'_'+j))
+      );
+      card.querySelector('.prog-header-right').appendChild(seqBtn);
+      grp.appendChild(card);
+    }
+    wrap.appendChild(grp); section.appendChild(wrap);
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// SONGS
+// ══════════════════════════════════════════════════════════════════════════════
+
+
+// Per-song transposition state: maps song index → currently selected key name
+const songKeyState = {};
+
+// Transpose a chord name by semitone offset
+// e.g. transposeChord("Am", 2) → "Bm"
+function transposeChord(name, semis) {
+  if (semis === 0) return name;
+  const m = name.match(/^([A-G][#b]?)(.*)?$/);
+  if (!m) return name;
+  const flat = {'Cb':'B','Db':'C#','Eb':'D#','Fb':'E','Gb':'F#','Ab':'G#','Bb':'A#'};
+  const sharp = {'B#':'C','E#':'F'};
+  const rn = flat[m[1]] || sharp[m[1]] || m[1];
+  const ri = NOTES.indexOf(rn);
+  if (ri < 0) return name;
+  const newRi = (ri + semis + 12) % 12;
+  return NOTES[newRi] + (m[2] || '');
+}
+
+// Collect unique individual artist names from SONGS for the dropdown
+function getAllSongArtists() {
+  const seen = new Set();
+  const list = [];
+  SONGS.forEach(s => {
+    s.artist.split('/').map(a => a.trim()).forEach(a => {
+      if (!seen.has(a)) { seen.add(a); list.push(a); }
+    });
+  });
+  return list.sort();
+}
+
+let activeSongArtist = '';
+let songSearchQuery = '';
+
+function buildSongFilters() {
+  const sel = document.getElementById('songArtistFilter');
+  if (sel) {
+    const cur = sel.value;
+    while (sel.options.length > 1) sel.remove(1);
+    getAllSongArtists().forEach(a => {
+      const o = document.createElement('option');
+      o.value = a; o.textContent = a;
+      if (a === cur) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.onchange = () => { activeSongArtist = sel.value; renderSongs(); };
+  }
+  const searchEl = document.getElementById('songSearch');
+  if (searchEl) {
+    searchEl.oninput = () => { songSearchQuery = searchEl.value.trim().toLowerCase(); renderSongs(); };
+  }
+}
+
+// Given a key root index and a parsed chord, return the best Roman numeral label.
+// We check both major and minor diatonic scales and pick whichever matches.
+function getRoman(keyRi, p) {
+  if (!p) return '?';
+  const semisFromKey = (p.rootIdx - keyRi + 12) % 12;
+
+  // Major scale semitone positions and expected qualities
+  const majDeg = [
+    {s:0,  q:'maj', r:'I'},    {s:2,  q:'min', r:'ii'},
+    {s:4,  q:'min', r:'iii'},  {s:5,  q:'maj', r:'IV'},
+    {s:7,  q:'maj', r:'V'},    {s:7,  q:'dom7',r:'V'},
+    {s:9,  q:'min', r:'vi'},   {s:11, q:'dim', r:'vii°'},
+  ];
+  // Minor scale
+  const minDeg = [
+    {s:0,  q:'min', r:'i'},    {s:2,  q:'dim', r:'ii°'},
+    {s:3,  q:'maj', r:'III'},  {s:5,  q:'min', r:'iv'},
+    {s:7,  q:'min', r:'v'},    {s:8,  q:'maj', r:'VI'},
+    {s:10, q:'maj', r:'VII'},
+  ];
+
+  // Try exact match (semitone + quality)
+  for (const d of [...majDeg, ...minDeg]) {
+    if (d.s === semisFromKey && (d.q === p.ctId || p.ctId.startsWith(d.q))) return d.r;
+  }
+  // Fallback: match by semitone only (ignore quality)
+  for (const d of majDeg) {
+    if (d.s === semisFromKey) return d.r;
+  }
+  // Chromatic fallback: just show the interval in semitones
+  const chromatic = ['I','♭II','II','♭III','III','IV','♭V','V','♭VI','VI','♭VII','VII'];
+  return chromatic[semisFromKey] || '?';
+}
+
+function buildSongCard(song, globalIdx) {
+  // Determine current key and semitone offset from original
+  const origKey = song.key;
+  const origRi  = NOTES.indexOf(origKey) >= 0 ? NOTES.indexOf(origKey) : 0;
+  const curKey  = songKeyState[globalIdx] !== undefined ? songKeyState[globalIdx] : origKey;
+  const curRi   = NOTES.indexOf(curKey) >= 0 ? NOTES.indexOf(curKey) : origRi;
+  const semiOff = (curRi - origRi + 12) % 12;
+
+  const card = document.createElement('div'); card.className = 'song-card';
+
+  // Build sections with transposed chords
+  const allBlockIds = [];
+  const allSteps    = [];
+  let sectHTML = '';
+
+  song.sections.forEach((sct, seci) => {
+    sectHTML += '<div><div class="song-section-label">'+sct.label+'</div><div class="song-chord-row">';
+    sct.chords.forEach((ch, chi) => {
+      const bid = 'sb_'+globalIdx+'_'+seci+'_'+chi;
+      allBlockIds.push(bid);
+
+      const transposedName = transposeChord(ch.name, semiOff);
+      const p = parseChord(transposedName);
+      const lhIv   = p ? getLHIv(p.ctId) : [0,7];
+      const rhAudio = p ? p.ct.intervals.map(iv => (p.rootIdx+iv)%12) : [];
+      const lhAudio = p ? lhIv.map(iv => (p.rootIdx+iv)%12) : [];
+      allSteps.push({rh:rhAudio, lh:lhAudio});
+
+      const rhNotes = p ? p.ct.intervals.map(iv => NOTES[(p.rootIdx+iv)%12]).join(' ') : '';
+      const lhNotes = p ? lhIv.map(iv => NOTES[(p.rootIdx+iv)%12]).join(' ') : '';
+      const roman   = getRoman(curRi, p);
+
+      const lyric = ch.lyric || '';
+      var blockClass = 'song-chord-block' + (lyric ? ' has-lyric' : '');
+      sectHTML +=
+        '<div class="' + blockClass + '" id="' + bid + '"' +
+        ' data-rh=\''+JSON.stringify(rhAudio)+'\''+
+        ' data-lh=\''+JSON.stringify(lhAudio)+'\'>'+
+          '<div class="song-lyric" style="display:'+(lyric?'block':'none')+'">'+lyric+'</div>'+
+          '<div class="song-chord-roman">'+roman+'</div>'+
+          '<div class="song-chord-name">'+transposedName+'</div>'+
+          '<div class="song-chord-notes" style="color:var(--rh)">RH: '+rhNotes+'</div>'+
+          '<div class="song-chord-notes" style="color:var(--lh)">LH: '+lhNotes+'</div>'+
+        '</div>';
+    });
+    sectHTML += '</div></div>';
+  });
+
+  // Build key selector dropdown
+  const keyOptions = NOTES.map(n => {
+    const disp = NOTE_DISPLAY[n] || n;
+    const sel  = n === curKey ? ' selected' : '';
+    return '<option value="'+n+'"'+sel+'>'+disp+'</option>';
+  }).join('');
+
+  const semiDisp = semiOff > 6 ? semiOff-12 : semiOff;
+  const transposedLabel = semiOff !== 0
+    ? ' <span style="font-size:.55rem;color:var(--play);margin-left:.3rem">(transposed +'+semiDisp+' st)</span>'
+    : '';
+
+  card.innerHTML =
+    '<div class="song-card-header">' +
+      '<div class="song-title-block">' +
+        '<div class="song-title">'+song.title+'</div>' +
+        '<div class="song-meta"><strong>Artist:</strong> '+song.artist+' &nbsp;·&nbsp; <strong>Time:</strong> '+song.time+' &nbsp;·&nbsp; <strong>~BPM:</strong> '+song.bpm+'</div>' +
+      '</div>' +
+      '<div class="song-header-right">' +
+        '<div class="song-badge '+song.badge+'">'+song.badgeLabel+'</div>' +
+        '<div class="song-key-selector" style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;">' +
+          '<label style="font-size:.6rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.1em;">Key:</label>' +
+          '<select class="song-key-select" style="font-size:.72rem;padding:.28rem .5rem;">' +
+            keyOptions +
+          '</select>' +
+          '<span class="orig-key-note" style="font-size:.58rem;color:var(--text-dim);">orig: <strong style="color:var(--amber)">'+origKey+'</strong>'+transposedLabel+'</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="song-sections">'+sectHTML+'</div>' +
+    '<div class="song-footer"><div class="song-tip"><strong>Piano tip:</strong> '+song.tip+'</div></div>';
+
+  // Key select change → retranspose and rebuild card in-place
+  const keySelect = card.querySelector('.song-key-select');
+  keySelect.addEventListener('change', () => {
+    stopAll(); resetAllPlayBtns();
+    songKeyState[globalIdx] = keySelect.value;
+    const newCard = buildSongCard(song, globalIdx);
+    card.replaceWith(newCard);
+  });
+
+  // Play All button
+  const seqBtn = makeSeqButton('Play All',
+    () => allSteps,
+    () => allBlockIds.map(id => document.getElementById(id))
+  );
+  seqBtn.dataset.label = ' Play All';
+  // Lyrics toggle button (only if song has any lyrics)
+  const hasLyrics = song.sections.some(s => s.chords.some(c => c.lyric));
+  if (hasLyrics) {
+    const lyrBtn = document.createElement('button');
+    lyrBtn.className = 'show-lyrics-btn';
+    lyrBtn.textContent = '♪ Lyrics';
+    let lyricsVisible = false;
+    lyrBtn.addEventListener('click', function() {
+      lyricsVisible = !lyricsVisible;
+      lyrBtn.classList.toggle('active', lyricsVisible);
+      card.querySelectorAll('.song-lyric').forEach(function(el) {
+        el.style.display = lyricsVisible && el.textContent.trim() ? 'block' : 'none';
+      });
+    });
+    card.querySelector('.song-header-right').appendChild(lyrBtn);
+  }
+  card.querySelector('.song-header-right').appendChild(seqBtn);
+  addSongControls(card, allSteps, seqBtn, song.bpm, allBlockIds);
+
+  // Individual chord click
+  card.querySelectorAll('.song-chord-block').forEach(block => {
+    block.addEventListener('click', () => {
+      const rh = JSON.parse(block.dataset.rh), lh = JSON.parse(block.dataset.lh);
+      if (rh.length) {
+        getACtx();
+        playFullChord(rh, lh, 1.5);
+        block.classList.add('playing-now');
+        setTimeout(() => block.classList.remove('playing-now'), 1200);
+      }
+    });
+  });
+
+  return card;
+}
+
+function buildSongIndex(songs) {
+  var indexEl = document.getElementById('songIndex');
+  var listEl  = document.getElementById('songIndexList');
+  if (!indexEl || !listEl) return;
+  listEl.innerHTML = '';
+  if (songs.length === 0) { indexEl.style.display = 'none'; return; }
+  indexEl.style.display = 'flex';
+  songs.forEach(function(song, i) {
+    var btn = document.createElement('button');
+    btn.className = 'song-index-btn';
+    btn.textContent = song.title;
+    btn.addEventListener('click', function() {
+      // Highlight active
+      document.querySelectorAll('.song-index-btn').forEach(function(b){ b.classList.remove('active-index'); });
+      btn.classList.add('active-index');
+      // Scroll to card
+      var card = document.getElementById('song-card-' + SONGS.indexOf(song));
+      if (card) card.scrollIntoView({behavior:'smooth', block:'start'});
+      // Remove highlight after a moment
+      setTimeout(function(){ btn.classList.remove('active-index'); }, 1500);
+    });
+    listEl.appendChild(btn);
+  });
+}
+
+function renderSongs() {
+  const sec = document.getElementById('songsSection'); sec.innerHTML = '';
+  let songs = SONGS;
+  // Artist dropdown filter
+  if (activeSongArtist) {
+    songs = songs.filter(s => s.artist.split('/').map(a => a.trim()).includes(activeSongArtist));
+  }
+  // Search filter — matches title or artist
+  if (songSearchQuery) {
+    songs = songs.filter(s =>
+      s.title.toLowerCase().includes(songSearchQuery) ||
+      s.artist.toLowerCase().includes(songSearchQuery)
+    );
+  }
+  const countEl = document.getElementById('songCount');
+  if (countEl) countEl.textContent = songs.length + ' song' + (songs.length !== 1 ? 's' : '');
+  if (!songs.length) {
+    sec.innerHTML = '<div style="padding:4rem;text-align:center;color:var(--text-dim);font-size:.8rem;">No songs match your search.</div>';
+    return;
+  }
+
+  buildSongIndex(songs);
+  songs.forEach((song, si) => {
+    // si is the index within the filtered list; use the global index for stable key state
+    const globalIdx = SONGS.indexOf(song);
+    const card = buildSongCard(song, globalIdx);
+    card.id = 'song-card-' + globalIdx;
+    card.style.animationDelay = (si * .05) + 's';
+    sec.appendChild(card);
+  });
+}
+
+// ── Mobile audio unlock ───────────────────────────────────────────────────────
+// On touch devices, show a tap-to-unlock overlay. Once tapped, create and
+// immediately resume an AudioContext to satisfy the browser gesture requirement.
+function isTouchDevice() {
+  return ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+}
+
+function setupMobileAudioUnlock() {
+  if (!isTouchDevice()) return; // desktop is fine, no overlay needed
+
+  const overlay = document.getElementById('audio-unlock-overlay');
+  const btn     = document.getElementById('audio-unlock-btn');
+  if (!overlay || !btn) return;
+
+  overlay.style.display = 'flex';
+
+  btn.addEventListener('click', () => {
+    // Create AudioContext inside a direct user gesture — this is the unlock
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      // Play a silent buffer to fully unlock on iOS
+      const buf = ctx.createBuffer(1, 1, 22050);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.start(0);
+      ctx.resume().then(() => {
+        audioCtx = ctx; // hand it to the global audio engine
+      });
+    } catch(e) { console.warn('Audio unlock failed:', e); }
+
+    // Fade out and remove overlay
+    overlay.style.opacity = '0';
+    setTimeout(() => overlay.style.display = 'none', 320);
+  }, { once: true });
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// ARPEGGIO MODE
+// ═══════════════════════════════════════════════════════════════
+var arpMode = false;
+
+function playChordOrArp(rhIdx, lhIdx, dur) {
+  dur = dur || 2.0;
+  var ctx = getACtx(); if(!ctx) return;
+  if(!arpMode) {
+    playFullChord(rhIdx, lhIdx, dur);
+    return;
+  }
+  var gap = 0.11;
+  var t0 = ctx.currentTime + 0.02;
+  for(var i=0; i<rhIdx.length; i++) {
+    var t = t0 + i*gap;
+    playNote(ctx, midiFreq(noteToMidi(rhIdx[i]%12, 4)), t, dur - i*gap*0.5, 0.16);
+  }
+  for(var j=0; j<lhIdx.length; j++) {
+    playNote(ctx, midiFreq(noteToMidi(lhIdx[j]%12, 3)), t0, dur*1.1, 0.09);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// METRONOME
+// ═══════════════════════════════════════════════════════════════
+var metroRunning = false;
+var metroIntervalId = null;
+var metroBeat = 0;
+var metroBpm = 80;
+var METRO_BEATS = 4;
+
+function metroClick() {
+  var ctx = getACtx(); if(!ctx) return;
+  var t = ctx.currentTime;
+  var isDown = (metroBeat === 0);
+  var osc = ctx.createOscillator();
+  var g = ctx.createGain();
+  osc.connect(g); g.connect(ctx.destination);
+  osc.frequency.value = isDown ? 1200 : 900;
+  g.gain.setValueAtTime(isDown ? 0.4 : 0.22, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+  osc.start(t); osc.stop(t + 0.05);
+  var dots = document.querySelectorAll('.metro-beat');
+  for(var d=0; d<dots.length; d++) dots[d].classList.toggle('active', d===metroBeat);
+  metroBeat = (metroBeat + 1) % METRO_BEATS;
+}
+
+function startMetro() {
+  if(metroRunning) return;
+  metroRunning = true; metroBeat = 0;
+  metroClick();
+  metroIntervalId = setInterval(metroClick, Math.round(60000/metroBpm));
+  document.getElementById('metro-toggle').innerHTML = '&#9646;&#9646; Stop';
+}
+
+function stopMetro() {
+  clearInterval(metroIntervalId); metroIntervalId = null;
+  metroRunning = false; metroBeat = 0;
+  var dots = document.querySelectorAll('.metro-beat');
+  for(var d=0; d<dots.length; d++) dots[d].classList.remove('active');
+  document.getElementById('metro-toggle').innerHTML = '&#9654; Start';
+}
+
+function setMetroBpm(bpm) {
+  metroBpm = Math.max(40, Math.min(220, bpm));
+  document.getElementById('metro-bpm-val').textContent = metroBpm;
+  document.getElementById('metro-slider').value = metroBpm;
+  if(metroRunning) { stopMetro(); startMetro(); }
+}
+
+function initMetronome() {
+  var dotsEl = document.getElementById('metro-dots');
+  if(!dotsEl) return;
+  for(var i=0; i<METRO_BEATS; i++) {
+    var d = document.createElement('div'); d.className = 'metro-beat';
+    dotsEl.appendChild(d);
+  }
+  document.getElementById('metro-show-btn').addEventListener('click', function() {
+    var bar = document.getElementById('metro-bar');
+    bar.style.display = bar.style.display === 'none' ? 'flex' : 'none';
+  });
+  document.getElementById('metro-toggle').addEventListener('click', function() {
+    getACtx();
+    metroRunning ? stopMetro() : startMetro();
+  });
+  document.getElementById('metro-minus').addEventListener('click', function() { setMetroBpm(metroBpm-5); });
+  document.getElementById('metro-plus').addEventListener('click', function() { setMetroBpm(metroBpm+5); });
+  document.getElementById('metro-slider').addEventListener('input', function() { setMetroBpm(+this.value); });
+  var arpChk = document.getElementById('arp-chk');
+  if(arpChk) arpChk.addEventListener('change', function() { arpMode = arpChk.checked; });
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SONG TEMPO + LOOP CONTROLS
+// ═══════════════════════════════════════════════════════════════
+function addSongControls(card, allSteps, seqBtn, origBpm, allBlockIds) {
+  var ctrlDiv = document.createElement('div');
+  ctrlDiv.className = 'song-controls';
+
+  var lbl = document.createElement('span'); lbl.className='ctrl-label'; lbl.textContent='Tempo:';
+  var slider = document.createElement('input'); slider.type='range'; slider.min=40; slider.max=200; slider.value=origBpm; slider.style.width='80px';
+  var valEl = document.createElement('span'); valEl.className='tempo-val'; valEl.textContent=origBpm;
+  var bpmLbl = document.createElement('span'); bpmLbl.className='ctrl-label'; bpmLbl.textContent='BPM';
+  var resetBtn = document.createElement('button'); resetBtn.className='metro-btn'; resetBtn.textContent='Reset'; resetBtn.style.fontSize='.6rem';
+
+  var loopLabel = document.createElement('label'); loopLabel.className='loop-wrap'; loopLabel.title='Loop';
+  var loopChk = document.createElement('input'); loopChk.type='checkbox';
+  var loopPip = document.createElement('div'); loopPip.className='loop-pip';
+  var loopTxt = document.createTextNode(' Loop');
+  loopLabel.appendChild(loopChk); loopLabel.appendChild(loopPip); loopLabel.appendChild(loopTxt);
+
+  ctrlDiv.appendChild(lbl); ctrlDiv.appendChild(slider); ctrlDiv.appendChild(valEl);
+  ctrlDiv.appendChild(bpmLbl); ctrlDiv.appendChild(resetBtn); ctrlDiv.appendChild(loopLabel);
+
+  slider.addEventListener('input', function() { valEl.textContent = slider.value; });
+  resetBtn.addEventListener('click', function() { slider.value = origBpm; valEl.textContent = origBpm; });
+
+  var footer = card.querySelector('.song-footer');
+  if(footer) footer.parentNode.insertBefore(ctrlDiv, footer);
+
+  // Override seqBtn to use current tempo and loop state
+  seqBtn._bpmGetter = function() { return +slider.value; };
+  seqBtn._loopGetter = function() { return loopChk.checked; };
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SCALES
+// ═══════════════════════════════════════════════════════════════
+var SCALE_DEFS = [
+  {id:"major",label:"Major",ivs:[0,2,4,5,7,9,11],deg:["1","2","3","4","5","6","7"],
+   mood:"Bright, happy, resolved",pattern:"W W H W W W H",
+   desc:"The foundation of Western music. All whole steps except between degrees 3-4 and 7-1 (half steps). Every major key on the Circle of Fifths uses this exact pattern.",
+   use:"Virtually every upbeat worship song, pop, and hymn. If a song sounds happy and settled it is almost certainly major.",
+   tip:"Practice starting on every white key. Once you know C, G, D, A, and F major you can play most worship songs without thinking about it."},
+  {id:"minor",label:"Natural Minor",ivs:[0,2,3,5,7,8,10],deg:["1","2","♭3","4","5","♭6","♭7"],
+   mood:"Melancholic, introspective, longing",pattern:"W H W W H W W",
+   desc:"Uses the same notes as its relative major, just starting on the 6th degree. A minor is the relative of C major: both use only white keys.",
+   use:"Worship songs with a searching or sorrowful feel. Many bridge sections drop into the relative minor for emotional contrast.",
+   tip:"Every major scale has a natural minor inside it. The relative minor starts on the 6th note: C major to A minor, G major to E minor."},
+  {id:"harmonic",label:"Harmonic Minor",ivs:[0,2,3,5,7,8,11],deg:["1","2","♭3","4","5","♭6","7"],
+   mood:"Dramatic, exotic, tense",pattern:"W H W W H A2 H",
+   desc:"Like natural minor but with a raised 7th. That raised 7th creates an augmented 2nd interval giving it an exotic, slightly Eastern sound. It also creates a strong V chord that resolves powerfully to i.",
+   use:"Classical music, cinematic worship, dramatic bridge sections. The raised 7th is its signature characteristic.",
+   tip:"Key difference from natural minor: harmonic minor has a natural 7th. In A harmonic minor G becomes G#. This makes E major (V) instead of E minor, creating a strong pull to Am."},
+  {id:"pentatonic_maj",label:"Major Pentatonic",ivs:[0,2,4,7,9],deg:["1","2","3","5","6"],
+   mood:"Open, folk-like, joyful",pattern:"W W A2 W A2",
+   desc:"The major scale with the 4th and 7th removed. These are the two most harmonically tense notes. Removing them leaves only the most consonant notes. Almost impossible to play a wrong note.",
+   use:"Lead melody lines, improvising over worship music, Celtic and folk-influenced songs. Extremely safe for improvisation.",
+   tip:"Start with C major pentatonic (C D E G A). These 5 notes work over almost any C major chord progression. When in doubt pentatonic is always safe."},
+  {id:"pentatonic_min",label:"Minor Pentatonic",ivs:[0,3,5,7,10],deg:["1","♭3","4","5","♭7"],
+   mood:"Soulful, bluesy, raw",pattern:"A2 W W A2 W",
+   desc:"The natural minor scale with the 2nd and 6th removed. These 5 notes form the backbone of blues, rock, gospel, and R&B. Simple, powerful, immediately recognisable.",
+   use:"Gospel runs, blues fills, soul music, R&B. The go-to scale for improvisation in a minor or bluesy context.",
+   tip:"A minor pentatonic (A C D E G) is the most-played scale in rock and gospel. Learn it on every root and you can improvise freely over most chord progressions."},
+  {id:"blues",label:"Blues",ivs:[0,3,5,6,7,10],deg:["1","♭3","4","♭5","5","♭7"],
+   mood:"Gritty, expressive, emotional",pattern:"A2 W H H A2 W",
+   desc:"The minor pentatonic with one added note: the flat 5 (blue note). This sits exactly halfway between root and fifth, maximum harmonic tension. It is the defining sound of blues and gospel piano.",
+   use:"Gospel, blues, soul, and any music that needs emotional rawness.",
+   tip:"The flat 5 creates tension. Use it as a passing note between the 4th and 5th rather than landing on it. That passing movement is the authentic blues feel."},
+  {id:"dorian",label:"Dorian",ivs:[0,2,3,5,7,9,10],deg:["1","2","♭3","4","5","6","♭7"],
+   mood:"Cool, jazzy, slightly hopeful",pattern:"W H W W W H W",
+   desc:"A minor scale with a raised 6th. It sits between natural minor (darker) and major (brighter), neither fully sad nor fully happy. The 2nd mode of the major scale.",
+   use:"Jazz, funk, gospel vamps, and worship music that wants a cool minor feel without being too dark.",
+   tip:"Compare D Dorian (D E F G A B C) to D natural minor (D E F G A Bb C). The only difference is B vs Bb. That one note brightens the whole scale considerably."},
+  {id:"mixolydian",label:"Mixolydian",ivs:[0,2,4,5,7,9,10],deg:["1","2","3","4","5","6","♭7"],
+   mood:"Bluesy-major, rock, anthemic",pattern:"W W H W W H W",
+   desc:"A major scale with a lowered 7th. Almost identical to major but that flat 7th gives a more grounded, less resolved quality. The 5th mode of the major scale.",
+   use:"Rock anthems, gospel, Celtic music, and worship songs that want major energy with a raw edge.",
+   tip:"In G Mixolydian, F# becomes F natural. This creates a bVII chord (F major). The I to bVII to IV movement is quintessentially Mixolydian and appears in countless worship songs."},
+]
+
+function buildScalePianoHTML(ri, ivs) {
+  var active = {};
+  ivs.forEach(function(iv){ active[(ri+iv)%12]=true; });
+  var h='<div class="piano">';
+  for(var o=0; o<2; o++) {
+    for(var k=0; k<OCTAVE_LAYOUT.length; k++) {
+      var key=OCTAVE_LAYOUT[k];
+      var on=active[key.idx]?'rh':'';
+      var lbl=on?('<div class="key-label">'+key.note+'</div>'):'';
+      h+='<div class="key '+key.type+' '+on+'">'+lbl+'</div>';
+    }
+  }
+  return h+'</div>';
+}
+
+function renderScales() {
+  var rootSel=document.getElementById('scaleRootSel');
+  var typeSel=document.getElementById('scaleTypeSel');
+  var grid=document.getElementById('scalesGrid');
+  if(!rootSel||!typeSel||!grid) return;
+  var ri=NOTES.indexOf(rootSel.value); if(ri<0) ri=0;
+  var rootName=NOTES[ri];
+  var tf=typeSel.value;
+  grid.innerHTML='';
+  var defs=tf==='all'?SCALE_DEFS:SCALE_DEFS.filter(function(d){return d.id===tf;});
+  defs.forEach(function(sd,idx) {
+    var noteNames=sd.ivs.map(function(iv){return NOTES[(ri+iv)%12];});
+    var rhAudio=sd.ivs.map(function(iv){return(ri+iv)%12;});
+    var card=document.createElement('div'); card.className='scale-card';
+    card.style.animationDelay=(idx*.04)+'s';
+
+    var hdr=document.createElement('div'); hdr.className='scale-header';
+    var titleEl=document.createElement('div'); titleEl.className='scale-title';
+    titleEl.textContent=rootName+' '+sd.label;
+    var right=document.createElement('div'); right.style.cssText='display:flex;align-items:center;gap:.5rem;';
+    var badge=document.createElement('div'); badge.className='scale-badge'; badge.textContent=sd.label;
+    var pb=document.createElement('button'); pb.className='play-btn';
+    pb.innerHTML=PLAY_ICON+' Play';
+    right.appendChild(badge); right.appendChild(pb);
+    hdr.appendChild(titleEl); hdr.appendChild(right);
+
+    var notesDiv=document.createElement('div'); notesDiv.className='scale-notes';
+    notesDiv.innerHTML='Notes: <span>'+noteNames.join(' – ')+'</span>';
+
+    var pillsDiv=document.createElement('div'); pillsDiv.className='scale-pills';
+    sd.deg.forEach(function(d,j){
+      var p=document.createElement('span'); p.className='scale-pill';
+      p.textContent=d+' = '+noteNames[j];
+      pillsDiv.appendChild(p);
+    });
+
+    card.appendChild(hdr);
+    card.appendChild(notesDiv);
+    card.insertAdjacentHTML('beforeend', buildScalePianoHTML(ri, sd.ivs));
+    card.appendChild(pillsDiv);
+    if (sd.mood) {
+      var iDiv = document.createElement('div');
+      iDiv.style.cssText = 'display:flex;flex-direction:column;gap:.4rem;margin-top:.2rem;';
+      var mEl = document.createElement('div'); mEl.className='scale-mood'; mEl.textContent='♥ '+sd.mood; iDiv.appendChild(mEl);
+      if(sd.pattern){var pEl=document.createElement('div');pEl.className='scale-pattern';pEl.innerHTML='<span style="color:var(--text-dim);font-size:.56rem;margin-right:.35rem;">Steps:</span>'+sd.pattern;iDiv.appendChild(pEl);}
+      if(sd.desc){var dEl=document.createElement('div');dEl.className='scale-desc';dEl.textContent=sd.desc;iDiv.appendChild(dEl);}
+      if(sd.use){var uEl=document.createElement('div');uEl.className='scale-use';uEl.innerHTML='<strong>Used in:</strong> '+sd.use;iDiv.appendChild(uEl);}
+      if(sd.tip){var tEl=document.createElement('div');tEl.className='scale-tip';tEl.innerHTML='<strong>Piano tip:</strong> '+sd.tip;iDiv.appendChild(tEl);}
+      card.appendChild(iDiv);
+    }
+    grid.appendChild(card);
+
+    var rt=null;
+    pb.addEventListener('click',function(){
+      getACtx(); if(rt)clearTimeout(rt);
+      var ctx=getACtx(); if(!ctx)return;
+      var gap=0.13; var dur=1.1;
+      rhAudio.forEach(function(ni,i){
+        var t=ctx.currentTime+0.02+i*gap;
+        playNote(ctx,midiFreq(noteToMidi(ni%12,4)),t,dur,0.18);
+      });
+      pb.innerHTML=STOP_ICON+' Playing'; pb.classList.add('playing');
+      rt=setTimeout(function(){pb.innerHTML=PLAY_ICON+' Play';pb.classList.remove('playing');},(rhAudio.length*gap+dur)*1000+100);
+    });
+  });
+}
+
+function initScales() {
+  var sel=document.getElementById('scaleRootSel'); if(!sel)return;
+  NOTES.forEach(function(n){
+    var o=document.createElement('option'); o.value=n;
+    o.textContent=NOTE_DISPLAY[n]||n; sel.appendChild(o);
+  });
+  sel.addEventListener('change',renderScales);
+  document.getElementById('scaleTypeSel').addEventListener('change',renderScales);
+}
+
+
+// ═══════════════════════════════════════════════════════
+// SONG VIEW TOGGLE
+// ═══════════════════════════════════════════════════════
+var currentSongView = 'piano';
+function setSongView(view) {
+  currentSongView = view;
+  document.getElementById('viewBtnPiano').className = 'view-btn' + (view==='piano'?' active':'');
+  document.getElementById('viewBtnGrid').className  = 'view-btn' + (view==='grid' ?' active':'');
+  document.querySelectorAll('.song-chord-notes').forEach(function(el){
+    el.style.display = view==='grid' ? 'none' : '';
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// TEMPO CONTROL PER SONG
+// ═══════════════════════════════════════════════════════
+function addSongControls(card, allSteps, seqBtn, origBpm, allBlockIds) {
+  var ctrlDiv = document.createElement('div');
+  ctrlDiv.className = 'song-controls';
+  var lbl = document.createElement('span'); lbl.className = 'ctrl-label'; lbl.textContent = 'Tempo:';
+  var slider = document.createElement('input');
+  slider.type = 'range'; slider.min = 40; slider.max = 200; slider.value = origBpm;
+  slider.style.width = '80px';
+  var valEl = document.createElement('span'); valEl.className = 'tempo-val'; valEl.textContent = origBpm;
+  var bpmLbl = document.createElement('span'); bpmLbl.className = 'ctrl-label'; bpmLbl.textContent = 'BPM';
+  var resetBtn = document.createElement('button');
+  resetBtn.className = 'metro-btn'; resetBtn.textContent = 'Reset'; resetBtn.style.fontSize = '.6rem';
+  ctrlDiv.appendChild(lbl); ctrlDiv.appendChild(slider);
+  ctrlDiv.appendChild(valEl); ctrlDiv.appendChild(bpmLbl); ctrlDiv.appendChild(resetBtn);
+  slider.addEventListener('input', function(){ valEl.textContent = slider.value; });
+  resetBtn.addEventListener('click', function(){ slider.value = origBpm; valEl.textContent = origBpm; });
+  var footer = card.querySelector('.song-footer');
+  if (footer) footer.parentNode.insertBefore(ctrlDiv, footer);
+  seqBtn._bpmGetter = function(){ return +slider.value; };
+}
+
+// ═══════════════════════════════════════════════════════
+// THEORY ACCORDION TOGGLE
+// ═══════════════════════════════════════════════════════
+function toggleTheory(header) {
+  header.classList.toggle('open');
+  var body = header.nextElementSibling;
+  if (body) body.classList.toggle('open');
+}
+
+// ═══════════════════════════════════════════════════════
+// CIRCLE OF FIFTHS
+// ═══════════════════════════════════════════════════════
+var CIRCLE_MAJOR = ['C','G','D','A','E','B','F#','Db','Ab','Eb','Bb','F'];
+var CIRCLE_MINOR = ['Am','Em','Bm','F#m','C#m','G#m','D#m','Bbm','Fm','Cm','Gm','Dm'];
+var CIRCLE_SIG   = ['0','1#','2#','3#','4#','5#','6#','5b','4b','3b','2b','1b'];
+
+function getCircleChords(key) {
+  var flat = {'Db':'C#','Eb':'D#','Gb':'F#','Ab':'G#','Bb':'A#'};
+  var ri = NOTES.indexOf(flat[key] || key);
+  if (ri < 0) return [];
+  var scale = [0,2,4,5,7,9,11];
+  var qualities = ['maj','min','min','maj','maj','min','dim'];
+  var romans = ['I','ii','iii','IV','V','vi','vii\u00b0'];
+  return scale.map(function(s, d) {
+    var ni = (ri + s) % 12;
+    var ct = CT_MAP[qualities[d]];
+    return {
+      roman: romans[d],
+      name: NOTES[ni] + ct.symbol,
+      rhAudio: ct.intervals.map(function(iv){ return (ni+iv)%12; }),
+      lhAudio: getLHIv(qualities[d]).map(function(iv){ return (ni+iv)%12; })
+    };
+  });
+}
+
+function renderCircle() {
+  var svg = document.getElementById('circle-svg');
+  if (!svg || svg.children.length > 0) return;
+  var ns = 'http://www.w3.org/2000/svg';
+  var oR=130, mR=95, iR=62, toR=113, tiR=78;
+  var sa = (2 * Math.PI) / 12;
+
+  CIRCLE_MAJOR.forEach(function(key, i) {
+    var a = i*sa - Math.PI/2, na = a+sa, ma = a+sa/2;
+    function pt(r, ang){ return {x: r*Math.cos(ang), y: r*Math.sin(ang)}; }
+
+    // Outer major slice
+    var p1=pt(mR,a), p2=pt(oR,a), p3=pt(oR,na), p4=pt(mR,na);
+    var op = document.createElementNS(ns,'path');
+    op.setAttribute('d','M '+p1.x+' '+p1.y+' L '+p2.x+' '+p2.y+' A '+oR+' '+oR+' 0 0 1 '+p3.x+' '+p3.y+' L '+p4.x+' '+p4.y+' A '+mR+' '+mR+' 0 0 0 '+p1.x+' '+p1.y+' Z');
+    op.setAttribute('fill','#1a2f1a'); op.setAttribute('stroke','#2e2b27'); op.setAttribute('stroke-width','1.5');
+    op.setAttribute('data-key',key); op.setAttribute('data-type','major');
+    op.style.cursor='pointer'; op.style.transition='fill .2s';
+    svg.appendChild(op);
+    var tp=pt(toR,ma);
+    var tl=document.createElementNS(ns,'text');
+    tl.setAttribute('x',tp.x); tl.setAttribute('y',tp.y);
+    tl.setAttribute('text-anchor','middle'); tl.setAttribute('dominant-baseline','middle');
+    tl.setAttribute('font-size','11'); tl.setAttribute('font-family','DM Serif Display,serif');
+    tl.setAttribute('fill','#d4a843'); tl.setAttribute('pointer-events','none');
+    tl.textContent = key; svg.appendChild(tl);
+
+    // Inner minor slice
+    var i1=pt(iR,a), i2=pt(mR,a), i3=pt(mR,na), i4=pt(iR,na);
+    var ip = document.createElementNS(ns,'path');
+    ip.setAttribute('d','M '+i1.x+' '+i1.y+' L '+i2.x+' '+i2.y+' A '+mR+' '+mR+' 0 0 1 '+i3.x+' '+i3.y+' L '+i4.x+' '+i4.y+' A '+iR+' '+iR+' 0 0 0 '+i1.x+' '+i1.y+' Z');
+    ip.setAttribute('fill','#0f1e2e'); ip.setAttribute('stroke','#2e2b27'); ip.setAttribute('stroke-width','1.5');
+    ip.setAttribute('data-key',key); ip.setAttribute('data-type','minor');
+    ip.style.cursor='pointer'; ip.style.transition='fill .2s';
+    svg.appendChild(ip);
+    var tip=pt(tiR,ma);
+    var tml=document.createElementNS(ns,'text');
+    tml.setAttribute('x',tip.x); tml.setAttribute('y',tip.y);
+    tml.setAttribute('text-anchor','middle'); tml.setAttribute('dominant-baseline','middle');
+    tml.setAttribute('font-size','8'); tml.setAttribute('font-family','DM Mono,monospace');
+    tml.setAttribute('fill','#6ab4d4'); tml.setAttribute('pointer-events','none');
+    tml.textContent = CIRCLE_MINOR[i]; svg.appendChild(tml);
+  });
+
+  // Centre circle
+  var cc = document.createElementNS(ns,'circle');
+  cc.setAttribute('cx','0'); cc.setAttribute('cy','0'); cc.setAttribute('r', iR-2);
+  cc.setAttribute('fill','#0f0e0c'); cc.setAttribute('stroke','#2e2b27'); cc.setAttribute('stroke-width','1.5');
+  cc.setAttribute('pointer-events','none'); svg.appendChild(cc);
+  ['Circle of','Fifths'].forEach(function(txt,i){
+    var cl = document.createElementNS(ns,'text');
+    cl.setAttribute('x','0'); cl.setAttribute('y', i===0 ? '-7' : '7');
+    cl.setAttribute('text-anchor','middle'); cl.setAttribute('font-size','8.5');
+    cl.setAttribute('font-family','DM Mono,monospace'); cl.setAttribute('fill','#666');
+    cl.setAttribute('pointer-events','none'); cl.textContent = txt; svg.appendChild(cl);
+  });
+
+  svg.addEventListener('click', function(e){
+    var key = e.target.getAttribute('data-key');
+    if (key) selectCircleKey(key);
+  });
+}
+
+function selectCircleKey(key) {
+  var svg = document.getElementById('circle-svg');
+  svg.querySelectorAll('path[data-type="major"]').forEach(function(p){
+    p.setAttribute('fill', p.getAttribute('data-key')===key ? '#2a4a2a' : '#1a2f1a');
+  });
+  svg.querySelectorAll('path[data-type="minor"]').forEach(function(p){
+    p.setAttribute('fill', p.getAttribute('data-key')===key ? '#0f2a3e' : '#0f1e2e');
+  });
+  var chords = getCircleChords(key);
+  var idx = CIRCLE_MAJOR.indexOf(key);
+  var info = document.getElementById('circle-info');
+  if (!info) return;
+
+  info.innerHTML =
+    '<div class="circle-key-name">' + key + ' Major</div>' +
+    '<div class="circle-sec-label">Relative minor: <strong style="color:var(--lh)">' + (CIRCLE_MINOR[idx]||'') + '</strong>' +
+    ' &nbsp;&middot;&nbsp; Key sig: <strong style="color:var(--text)">' + (CIRCLE_SIG[idx]||'') + '</strong></div>' +
+    '<div class="circle-sec-label">\u2190 <strong style="color:var(--text-dim)">' + CIRCLE_MAJOR[(idx+11)%12] + '</strong>' +
+    ' &nbsp; <strong style="color:var(--amber)">' + key + '</strong> &nbsp; ' +
+    '<strong style="color:var(--text-dim)">' + CIRCLE_MAJOR[(idx+1)%12] + '</strong> \u2192</div>' +
+    '<div class="circle-sec-label" style="margin-top:.1rem;">Diatonic chords \u2014 tap to hear:</div>' +
+    '<div class="circle-chords" id="circleChords">' +
+    chords.map(function(ch, i){
+      return '<span class="circle-chord-pill' + (i===0?' tonic':'') + '"' +
+        ' data-rh=\'' + JSON.stringify(ch.rhAudio) + '\'' +
+        ' data-lh=\'' + JSON.stringify(ch.lhAudio) + '\'>' +
+        '<span style="font-size:.52rem;color:var(--text-dim);margin-right:.2rem;">' + ch.roman + '</span>' +
+        ch.name + '</span>';
+    }).join('') + '</div>';
+
+  info.querySelectorAll('.circle-chord-pill').forEach(function(pill){
+    pill.addEventListener('click', function(){
+      getACtx();
+      playFullChord(JSON.parse(pill.dataset.rh), JSON.parse(pill.dataset.lh), 1.8);
+      pill.classList.add('playing');
+      setTimeout(function(){ pill.classList.remove('playing'); }, 1200);
+    });
+  });
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+renderFilters(); renderGrid();
+buildCatBtns(); renderProgressions();
+buildSongFilters(); renderSongs();
+initMetronome(); initScales();
+setupMobileAudioUnlock();
+</script>
+</body>
+</html>
